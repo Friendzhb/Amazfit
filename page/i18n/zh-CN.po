@@ -1,0 +1,14 @@
+msgid "appName"
+msgstr "环间便签"
+
+msgid "editorPrev"
+msgstr "上一页"
+
+msgid "editorNext"
+msgstr "下一页"
+
+msgid "reminderTitle"
+msgstr "设置提醒"
+
+msgid "reminderBack"
+msgstr "返回"

@@ -1,0 +1,349 @@
+{
+  "configVersion": "v3",
+  "app": {
+    "appId": 1121556,
+    "appName": "环间便签",
+    "appType": "app",
+    "version": {
+      "code": 2,
+      "name": "2.0.0"
+    },
+    "icon": "icon.png",
+    "vender": "Anonymous",
+    "description": "华米手表备忘录便签"
+  },
+  "runtime": {
+    "apiVersion": {
+      "minVersion": "3.0",
+      "compatible": "3.0.0",
+      "target": "3.5.0"
+    }
+  },
+  "permissions": [
+    "device:os.local_storage",
+    "device:os.alarm"
+  ],
+  "targets": {
+    "balance": {
+      "module": {
+        "page": {
+          "pages": [
+            "page/home",
+            "page/editor",
+            "page/detail",
+            "page/search",
+            "page/category",
+            "page/settings",
+            "page/reminder",
+            "page/alarm",
+            "page/alarm-list",
+            "page/stats",
+            "page/reader",
+            "page/about"
+          ],
+          "defaultPage": "page/home"
+        },
+        "app-side": {
+          "path": "app-side/index"
+        },
+        "setting": {
+          "path": "setting/index"
+        }
+      },
+      "platforms": [
+        {
+          "name": "balance",
+          "deviceSource": 8519936,
+          "st": "r",
+          "sr": "w480"
+        },
+        {
+          "name": "balance",
+          "deviceSource": 8519937,
+          "st": "r",
+          "sr": "w480"
+        },
+        {
+          "name": "balance",
+          "deviceSource": 8519939,
+          "st": "r",
+          "sr": "w480"
+        }
+      ],
+      "designWidth": 480
+    },
+    "gtr4": {
+      "module": {
+        "page": {
+          "pages": [
+            "page/home",
+            "page/editor",
+            "page/detail",
+            "page/search",
+            "page/category",
+            "page/settings",
+            "page/reminder",
+            "page/alarm",
+            "page/alarm-list",
+            "page/stats",
+            "page/reader",
+            "page/about"
+          ],
+          "defaultPage": "page/home"
+        },
+        "app-side": {
+          "path": "app-side/index"
+        },
+        "setting": {
+          "path": "setting/index"
+        }
+      },
+      "platforms": [
+        {
+          "name": "gtr4",
+          "deviceSource": 7930112,
+          "st": "r",
+          "sr": "w466"
+        },
+        {
+          "name": "gtr4",
+          "deviceSource": 7930113,
+          "st": "r",
+          "sr": "w466"
+        },
+        {
+          "name": "gtr4",
+          "deviceSource": 7864577,
+          "st": "r",
+          "sr": "w466"
+        }
+      ],
+      "designWidth": 466
+    },
+    "cheetahpro": {
+      "module": {
+        "page": {
+          "pages": [
+            "page/home",
+            "page/editor",
+            "page/detail",
+            "page/search",
+            "page/category",
+            "page/settings",
+            "page/reminder",
+            "page/alarm",
+            "page/alarm-list",
+            "page/stats",
+            "page/reader",
+            "page/about"
+          ],
+          "defaultPage": "page/home"
+        },
+        "app-side": {
+          "path": "app-side/index"
+        },
+        "setting": {
+          "path": "setting/index"
+        }
+      },
+      "platforms": [
+        {
+          "name": "cheetahpro",
+          "deviceSource": 8126720,
+          "st": "r",
+          "sr": "w480"
+        },
+        {
+          "name": "cheetahpro",
+          "deviceSource": 8126721,
+          "st": "r",
+          "sr": "w480"
+        }
+      ],
+      "designWidth": 480
+    },
+    "active2": {
+      "module": {
+        "page": {
+          "pages": [
+            "page/home",
+            "page/editor",
+            "page/detail",
+            "page/search",
+            "page/category",
+            "page/settings",
+            "page/reminder",
+            "page/alarm",
+            "page/alarm-list",
+            "page/stats",
+            "page/reader",
+            "page/about"
+          ],
+          "defaultPage": "page/home"
+        },
+        "app-side": {
+          "path": "app-side/index"
+        },
+        "setting": {
+          "path": "setting/index"
+        }
+      },
+      "platforms": [
+        {
+          "name": "active2",
+          "deviceSource": 8913152,
+          "st": "r",
+          "sr": "w466"
+        },
+        {
+          "name": "active2",
+          "deviceSource": 8913153,
+          "st": "r",
+          "sr": "w466"
+        },
+        {
+          "name": "active2",
+          "deviceSource": 8913155,
+          "st": "r",
+          "sr": "w466"
+        },
+        {
+          "name": "active2",
+          "deviceSource": 8913159,
+          "st": "r",
+          "sr": "w466"
+        },
+        {
+          "name": "active2",
+          "deviceSource": 10092800,
+          "st": "r",
+          "sr": "w466"
+        },
+        {
+          "name": "active2",
+          "deviceSource": 10092801,
+          "st": "r",
+          "sr": "w466"
+        },
+        {
+          "name": "active2",
+          "deviceSource": 10092803,
+          "st": "r",
+          "sr": "w466"
+        },
+        {
+          "name": "active2",
+          "deviceSource": 10092807,
+          "st": "r",
+          "sr": "w466"
+        }
+      ],
+      "designWidth": 466
+    },
+    "trex3": {
+      "module": {
+        "page": {
+          "pages": [
+            "page/home",
+            "page/editor",
+            "page/detail",
+            "page/search",
+            "page/category",
+            "page/settings",
+            "page/reminder",
+            "page/alarm",
+            "page/alarm-list",
+            "page/stats",
+            "page/reader",
+            "page/about"
+          ],
+          "defaultPage": "page/home"
+        },
+        "app-side": {
+          "path": "app-side/index"
+        },
+        "setting": {
+          "path": "setting/index"
+        }
+      },
+      "platforms": [
+        {
+          "name": "trex3",
+          "deviceSource": 8716544,
+          "st": "r",
+          "sr": "w480"
+        },
+        {
+          "name": "trex3",
+          "deviceSource": 8716545,
+          "st": "r",
+          "sr": "w480"
+        },
+        {
+          "name": "trex3",
+          "deviceSource": 8716547,
+          "st": "r",
+          "sr": "w480"
+        }
+      ],
+      "designWidth": 480
+    },
+    "trex3-pro": {
+      "module": {
+        "page": {
+          "pages": [
+            "page/home",
+            "page/editor",
+            "page/detail",
+            "page/search",
+            "page/category",
+            "page/settings",
+            "page/reminder",
+            "page/alarm",
+            "page/alarm-list",
+            "page/stats",
+            "page/reader",
+            "page/about"
+          ],
+          "defaultPage": "page/home"
+        },
+        "app-side": {
+          "path": "app-side/index"
+        },
+        "setting": {
+          "path": "setting/index"
+        }
+      },
+      "platforms": [
+        {
+          "name": "trex3-pro",
+          "deviceSource": 10551552,
+          "st": "r",
+          "sr": "w480"
+        },
+        {
+          "name": "trex3-pro",
+          "deviceSource": 10551553,
+          "st": "r",
+          "sr": "w480"
+        },
+        {
+          "name": "trex3-pro",
+          "deviceSource": 10551555,
+          "st": "r",
+          "sr": "w480"
+        }
+      ],
+      "designWidth": 480
+    }
+  },
+  "i18n": {
+    "zh-CN": {
+      "appName": "环间便签"
+    },
+    "en-US": {
+      "appName": "Ring Notes"
+    }
+  },
+  "defaultLanguage": "zh-CN"
+}

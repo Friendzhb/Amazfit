@@ -1,0 +1,11 @@
+msgid "appName"
+msgstr "Ring Notes"
+
+msgid "aboutTitle"
+msgstr "About"
+
+msgid "exportTitle"
+msgstr "Export Data"
+
+msgid "clearTitle"
+msgstr "Clear Data"

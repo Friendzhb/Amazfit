@@ -1,0 +1,11 @@
+msgid "appName"
+msgstr "环间便签"
+
+msgid "aboutTitle"
+msgstr "关于"
+
+msgid "exportTitle"
+msgstr "数据导出"
+
+msgid "clearTitle"
+msgstr "数据清空"

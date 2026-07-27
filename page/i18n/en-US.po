@@ -1,0 +1,14 @@
+msgid "appName"
+msgstr "Ring Notes"
+
+msgid "editorPrev"
+msgstr "Previous"
+
+msgid "editorNext"
+msgstr "Next"
+
+msgid "reminderTitle"
+msgstr "Set Reminder"
+
+msgid "reminderBack"
+msgstr "Back"
