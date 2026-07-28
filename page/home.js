@@ -141,9 +141,9 @@ Page({
       })(navs[ni])
     }
 
-    // 导航输入：表冠（GTR4/Balance）或方向键（TREX 系列）统一翻页
+    // 导航输入：表冠（GTR4/Balance）或方向键（TREX 系列）或上下滑触控统一翻页
     self._navCleanup = onNavCrownOrKey({
-      threshold: 30,
+      enableGesture: true,
       onUp: function() {
         if (view.length <= perPage) return
         if (self.state.page > 0) replace({ url: 'page/home', params: JSON.stringify({ page: self.state.page - 1, filter: filter }), anim: false })

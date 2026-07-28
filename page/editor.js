@@ -1,7 +1,7 @@
 import { createWidget, widget, align, text_style, prop } from '@zos/ui';
 import { px } from '@zos/utils';
 import { replace, back } from '@zos/router';
-import { offGesture, onGesture, GESTURE_LEFT, GESTURE_RIGHT } from '@zos/interaction';
+import { offGesture, onGesture, GESTURE_LEFT, GESTURE_RIGHT, GESTURE_UP, GESTURE_DOWN } from '@zos/interaction';
 import { localStorage } from '@zos/storage';
 import { PINYIN_DICT, getCharsByPinyin, getPhraseByPinyin } from '../utils/pinyin';
 import { storage } from '../utils/storage';
@@ -394,6 +394,7 @@ Page({
     }, 500);
     try {
       offGesture();
+      self._gestureLastTs = 0;
       onGesture({
         callback: function(e) {
           if (e === GESTURE_LEFT && self.state.keyPage === 0) {
@@ -402,6 +403,14 @@ Page({
           }
           if (e === GESTURE_RIGHT && self.state.keyPage === 1) {
             self._switchKeyPage();
+            return true;
+          }
+          // 上下滑触控：TREX 系列无表冠时，用触控代替表冠翻候选字/移动光标
+          if (e === GESTURE_UP || e === GESTURE_DOWN) {
+            var now = Date.now();
+            if (now - self._gestureLastTs < 250) return true;
+            self._gestureLastTs = now;
+            self._onCrownNav(e === GESTURE_UP ? -1 : 1);
             return true;
           }
           return false;

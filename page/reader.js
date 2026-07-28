@@ -115,9 +115,9 @@ Page({
       }
     } })
 
-    // 导航输入：表冠（GTR4/Balance）或方向键（TREX 系列）统一翻页
+    // 导航输入：表冠（GTR4/Balance）或方向键（TREX 系列）或上下滑触控统一翻页
     self._navCleanup = onNavCrownOrKey({
-      threshold: 40,
+      enableGesture: true,
       onUp: function() {
         if (page > 0) { self.state.page--; replace({ url: 'page/reader', params: JSON.stringify({ id: self.state.noteId, page: self.state.page, fontSizeIdx: self.state.fontSizeIdx }), anim: false }) }
       },

@@ -1,0 +1,11 @@
+const fs = require('fs')
+const reminder = fs.readFileSync('D:/ring/ring-notes/page/reminder.js', 'utf8')
+const alarm = fs.readFileSync('D:/ring/ring-notes/page/alarm.js', 'utf8')
+function test(name, ok) { if (!ok) throw new Error('FAIL: ' + name); console.log('PASS: ' + name) }
+test('提醒页使用系统循环时分滚轮', /CYCLE_IMAGE_TEXT_LIST/.test(reminder) && /data_size/.test(reminder) && /item_focus_change_func/.test(reminder))
+test('小时和分钟滚轮都支持无限循环', /hourWheel/.test(reminder) && /minuteWheel/.test(reminder) && /% 24/.test(reminder) && /% 60/.test(reminder))
+test('选中数字位于轮盘中间', /wheelData\(24, self\.state\.hour, -1\)/.test(reminder) && /wheelData\(60, self\.state\.minute, -1\)/.test(reminder))
+test('选中数字黄色高亮并放大', /ITEM_MORE/.test(reminder) && /item_text_color/.test(reminder) && /item_text_size/.test(reminder))
+test('震动五组五下后停止', /MAX_BURSTS\s*=\s*5/.test(alarm) && /PULSES_PER_BURST\s*=\s*5/.test(alarm) && /pulseCount >= PULSES_PER_BURST/.test(alarm) && /burstCount >= MAX_BURSTS/.test(alarm))
+test('确认或自动退出会取消当前系统闹钟', /cancel\(/.test(alarm) && /_removeCurrentReminder/.test(alarm))
+console.log('reminder UX regression checks passed')

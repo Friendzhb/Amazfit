@@ -1,6 +1,6 @@
 import { createWidget, widget, align, prop } from '@zos/ui'
 import { px } from '@zos/utils'
-import { onDigitalCrown, offDigitalCrown, onKey, offKey, KEY_DOWN, KEY_UP, KEY_HOME } from '@zos/interaction'
+import { onDigitalCrown, offDigitalCrown, onKey, offKey, onGesture, offGesture, KEY_DOWN, KEY_UP, KEY_HOME, GESTURE_UP, GESTURE_DOWN } from '@zos/interaction'
 import { THEMES } from './constants'
 import { storage } from './storage'
 
@@ -195,6 +195,7 @@ export function onNavCrownOrKey(opts) {
   var onUp = o.onUp || function() {}
   var onDown = o.onDown || function() {}
   var throttleMs = o.throttleMs != null ? o.throttleMs : 300
+  var enableGesture = o.enableGesture === true
   var lastTs = 0
 
   // 表冠（GTR4/Balance 等）：KEY_HOME 事件 + degree 方向，带节流防 replace 连发
@@ -223,8 +224,27 @@ export function onNavCrownOrKey(opts) {
     })
   } catch (e) {}
 
+  // 触控手势（仅 enableGesture=true 时注册）：上下滑 = 上/下翻页，与表冠/方向键统一语义
+  // 注意：Zepp OS 的 onGesture 是单回调，后注册覆盖前注册。页面若已有自己的 onGesture
+  //（如 editor.js 处理左右滑切键盘页、reminder.js 处理上下滑切单位），就不要传 enableGesture，
+  // 改在自己的 onGesture 回调里补 GESTURE_UP/DOWN，否则会互相覆盖。
+  if (enableGesture) {
+    try {
+      onGesture({
+        callback: function(e) {
+          var now = Date.now()
+          if (now - lastTs < throttleMs) return false
+          if (e === GESTURE_UP) { lastTs = now; onUp(); return true }
+          if (e === GESTURE_DOWN) { lastTs = now; onDown(); return true }
+          return false
+        }
+      })
+    } catch (e) {}
+  }
+
   return function cleanup() {
     try { offDigitalCrown() } catch (e) {}
     try { offKey() } catch (e) {}
+    if (enableGesture) { try { offGesture() } catch (e) {} }
   }
 }
