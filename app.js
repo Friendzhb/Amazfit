@@ -12,7 +12,6 @@ App({
   onCreate(params) {
     console.log('Ring Notes onCreate, params:', JSON.stringify(params))
     keepAwake()
-    this.checkClearFlag()
 
     // 系统 Alarm 的 param 是 JSON 字符串；兼容旧版直接传对象的兜底路径。
     var alarmPayload = params
@@ -109,14 +108,4 @@ App({
     }
   },
 
-  checkClearFlag() {
-    try {
-      var flag = localStorage.getItem('rn_clear_flag')
-      if (flag === '1') {
-      storage.clearAllData()
-      localStorage.removeItem('rn_clear_flag')
-      console.log('Notes cleared by phone request')
-      }
-    } catch (e) {}
-  }
 })

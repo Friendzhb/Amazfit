@@ -171,7 +171,12 @@ export var storage = {
   },
 
   getTheme: function() {
-    return localStorage.getItem(KEYS.THEME) || 'dark'
+    try {
+      var value = localStorage.getItem(KEYS.THEME)
+      return value === 'light' || value === 'dark' ? value : 'dark'
+    } catch (e) {
+      return 'dark'
+    }
   },
 
   deriveTitle: function(content) {
@@ -239,8 +244,6 @@ export var storage = {
     try { localStorage.setItem(KEYS.NOTES, JSON.stringify([])) } catch (e) {}
     try { localStorage.removeItem('rn_draft') } catch (e) {}
     try { localStorage.removeItem('rn_reminders') } catch (e) {}
-    try { localStorage.removeItem('rn_export_flag') } catch (e) {}
-    try { localStorage.removeItem('rn_clear_flag') } catch (e) {}
   },
 
   setTheme: function(theme) {

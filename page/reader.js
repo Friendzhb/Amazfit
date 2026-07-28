@@ -4,7 +4,7 @@ import { back, replace } from '@zos/router'
 import { localStorage } from '@zos/storage'
 import { storage } from '../utils/storage'
 import { keepAwake } from '../utils/display'
-import { theme, titleBar, onNavCrownOrKey } from '../utils/ui'
+import { theme, titleBar, pressBtn, onNavCrownOrKey } from '../utils/ui'
 
 // 阅读模式字体和行宽映射
 var FONT_SIZES = [14, 16, 18, 20, 22, 24, 26, 28]
@@ -35,6 +35,8 @@ Page({
       var savedSetting = parseInt(settings.fontSizeIdx)
       if (!isNaN(savedSetting) && savedSetting >= 0 && savedSetting < FONT_SIZES.length) this.state.fontSizeIdx = savedSetting
     }
+    // 首次进入也要先计算页数，否则长便签会显示 1/1 且无法翻页。
+    this._calcPages()
   },
 
   _calcPages() {

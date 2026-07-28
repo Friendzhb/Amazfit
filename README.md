@@ -156,7 +156,6 @@ preview.cmd
 
 ```text
 app.js                 # 手表端入口、提醒唤醒处理与闹钟生命周期
-app-side/index.js      # 手机端配套逻辑（预留）
 page/home.js           # 主页：便签列表、筛选与底部导航
 page/editor.js         # 编辑器：拼音输入、QWERTY 键盘与分页排版
 page/detail.js         # 便签详情：置顶 / 重要标记与提醒入口
@@ -169,7 +168,6 @@ page/search.js         # 搜索：按关键词查找便签
 page/stats.js          # 统计：便签总数与分布
 page/settings.js       # 设置：清空数据与关于入口
 page/about.js          # 关于：应用信息与开源仓库二维码
-setting/index.js       # Zepp App 应用设置页
 utils/ui.js            # 表冠与方向键的共享输入纯逻辑（onNavCrownOrKey）
 utils/pinyin.js        # 拼音字典
 utils/storage.js       # 本地存储层

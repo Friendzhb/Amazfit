@@ -42,12 +42,6 @@
             "page/about"
           ],
           "defaultPage": "page/home"
-        },
-        "app-side": {
-          "path": "app-side/index"
-        },
-        "setting": {
-          "path": "setting/index"
         }
       },
       "platforms": [
@@ -90,12 +84,6 @@
             "page/about"
           ],
           "defaultPage": "page/home"
-        },
-        "app-side": {
-          "path": "app-side/index"
-        },
-        "setting": {
-          "path": "setting/index"
         }
       },
       "platforms": [
@@ -138,12 +126,6 @@
             "page/about"
           ],
           "defaultPage": "page/home"
-        },
-        "app-side": {
-          "path": "app-side/index"
-        },
-        "setting": {
-          "path": "setting/index"
         }
       },
       "platforms": [
@@ -180,12 +162,6 @@
             "page/about"
           ],
           "defaultPage": "page/home"
-        },
-        "app-side": {
-          "path": "app-side/index"
-        },
-        "setting": {
-          "path": "setting/index"
         }
       },
       "platforms": [
@@ -258,12 +234,6 @@
             "page/about"
           ],
           "defaultPage": "page/home"
-        },
-        "app-side": {
-          "path": "app-side/index"
-        },
-        "setting": {
-          "path": "setting/index"
         }
       },
       "platforms": [
@@ -306,12 +276,6 @@
             "page/about"
           ],
           "defaultPage": "page/home"
-        },
-        "app-side": {
-          "path": "app-side/index"
-        },
-        "setting": {
-          "path": "setting/index"
         }
       },
       "platforms": [

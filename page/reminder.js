@@ -147,8 +147,21 @@ Page({
     createWidget(widget.TEXT, { x: px(270), y: px(268), w: px(120), h: px(20), text_size: px(11), color: th.textSecondary, align_h: align.CENTER_H, align_v: align.CENTER_V, text: '上下滑动分钟' })
 
     createWidget(widget.BUTTON, { x: px(100), y: px(270), w: px(280), h: px(32), radius: px(8), text: '设置此时间', text_size: px(16), color: th.text, press_color: th.accentPress, normal_color: th.accent, click_func: function() {
-      var raw = self.state.dateText + ' ' + self.state.timeText
-      var target = new Date(raw.replace(/-/g, '/')).getTime()
+      var dateParts = self.state.dateText.split('-')
+      var timeParts = self.state.timeText.split(':')
+      var target = new Date(
+        parseInt(dateParts[0]),
+        parseInt(dateParts[1]) - 1,
+        parseInt(dateParts[2]),
+        parseInt(timeParts[0]),
+        parseInt(timeParts[1]),
+        0,
+        0
+      ).getTime()
+      if (isNaN(target)) {
+        self._showMessage('日期或时间无效')
+        return
+      }
       self._setAtTime(target, self.state.dateText + ' ' + self.state.timeText)
     } })
     if (self.state.message) createWidget(widget.TEXT, { x: px(70), y: px(305), w: px(340), h: px(20), text_size: px(12), color: 0x66bb6a, align_h: align.CENTER_H, align_v: align.CENTER_V, text: self.state.message })
