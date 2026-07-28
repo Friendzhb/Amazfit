@@ -4,6 +4,8 @@
 
 <h1 align="center">环间便签</h1>
 
+<p align="center"><a href="./README_EN.md">English</a></p>
+
 <p align="center">一款运行在 Amazfit Zepp OS 圆形屏手表上的本地便签与提醒应用，支持拼音输入、分类管理、定时提醒与阅读模式。</p>
 
 <p align="center">
