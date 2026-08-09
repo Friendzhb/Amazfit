@@ -5,8 +5,8 @@
     "appName": "环间便签",
     "appType": "app",
     "version": {
-      "code": 2,
-      "name": "2.0.0"
+      "code": 3,
+      "name": "2.2.0"
     },
     "icon": "icon.png",
     "vender": "Anonymous",

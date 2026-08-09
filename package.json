@@ -1,6 +1,6 @@
 {
   "name": "ring-notes",
-  "version": "2.0.0",
+  "version": "2.2.0",
   "description": "环间便签 - 华米手表备忘录",
   "scripts": {
     "build": "npx zeus build",

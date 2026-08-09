@@ -232,10 +232,17 @@ export function onNavCrownOrKey(opts) {
     try {
       onGesture({
         callback: function(e) {
-          var now = Date.now()
-          if (now - lastTs < throttleMs) return false
-          if (e === GESTURE_UP) { lastTs = now; onUp(); return true }
-          if (e === GESTURE_DOWN) { lastTs = now; onDown(); return true }
+          // 上下滑手势必须始终 return true（拦截），否则节流窗口内的手势会被系统接管
+          //（首页上滑=返回桌面/退出应用）。节流只决定是否执行翻页，不决定是否拦截。
+          if (e === GESTURE_UP || e === GESTURE_DOWN) {
+            var now = Date.now()
+            if (now - lastTs >= throttleMs) {
+              lastTs = now
+              if (e === GESTURE_UP) onUp()
+              else onDown()
+            }
+            return true
+          }
           return false
         }
       })

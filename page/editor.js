@@ -3,7 +3,7 @@ import { px } from '@zos/utils';
 import { replace, back } from '@zos/router';
 import { offGesture, onGesture, GESTURE_LEFT, GESTURE_RIGHT, GESTURE_UP, GESTURE_DOWN } from '@zos/interaction';
 import { localStorage } from '@zos/storage';
-import { PINYIN_DICT, getCharsByPinyin, getPhraseByPinyin } from '../utils/pinyin';
+import { PINYIN_DICT, getCharsByPinyin, getPhraseByPinyin, composeCandidates, splitSyllables } from '../utils/pinyin';
 import { storage } from '../utils/storage';
 import { THEMES } from '../utils/constants';
 import { keepAwake } from '../utils/display';
@@ -201,7 +201,7 @@ Page({
     }
     self.pinyinText = createWidget(widget.TEXT, {
       x: px(100),
-      y: px(38),
+      y: px(44),
       w: px(280),
       h: px(20),
       text_size: px(15),
@@ -211,20 +211,20 @@ Page({
       text: ""
     });
     var candidateBg = th.bg;
-    var candY = px(60);
+    var candY = 66;
     self.candidateTexts = []
-    createWidget(widget.BUTTON, { x: px(56), y: candY, w: px(42), h: px(40), radius: px(6), text: '‹', text_size: px(24), color: th.textSecondary, press_color: th.accent, normal_color: th.keyboardKey, click_func: function() { self._changeCandidatePage(-1) } })
+    createWidget(widget.BUTTON, { x: px(52), y: candY, w: px(44), h: px(46), radius: px(8), text: '‹', text_size: px(26), color: th.textSecondary, press_color: th.accent, normal_color: th.keyboardKey, click_func: function() { self._changeCandidatePage(-1) } })
     for (var i = 0; i < 4; i++) {
-      var candW = px(60), candStep = px(65), candStart = px(112)
+      var candW = px(72), candStep = px(76), candStart = px(104)
       var cx = candStart + i * candStep
       self.candidateTexts[i] = createWidget(widget.BUTTON, {
         x: cx,
         y: candY,
         w: candW,
-        h: px(40),
-        radius: px(6),
+        h: px(46),
+        radius: px(8),
         text: "",
-        text_size: px(22),
+        text_size: px(18),
         color: th.text,
         press_color: candidateBg,
         normal_color: candidateBg,
@@ -235,12 +235,12 @@ Page({
         })(i)
       });
     }
-    createWidget(widget.BUTTON, { x: px(382), y: candY, w: px(42), h: px(40), radius: px(6), text: '›', text_size: px(24), color: th.textSecondary, press_color: th.accent, normal_color: th.keyboardKey, click_func: function() { self._changeCandidatePage(1) } })
+    createWidget(widget.BUTTON, { x: px(396), y: candY, w: px(44), h: px(46), radius: px(8), text: '›', text_size: px(26), color: th.textSecondary, press_color: th.accent, normal_color: th.keyboardKey, click_func: function() { self._changeCandidatePage(1) } })
     self.textDisplay = createWidget(widget.TEXT, {
       x: px(80),
-      y: px(104),
+      y: px(116),
       w: px(320),
-      h: px(100),
+      h: px(104),
       text_size: px(18),
       color: th.text,
       align_h: align.LEFT,
@@ -249,7 +249,7 @@ Page({
       text: self._getDisplayText()
     });
     var keyKb = th.keyboardKey, keyKbText = th.keyboardKeyText;
-    var keyW = px(38), keyH = px(28), gap = px(3), kbdY = px(236), rowGap = px(31);
+    var keyW = px(40), keyH = px(32), gap = px(3), kbdY = px(228), rowGap = px(36);
     var keyPages = [[["q", "w", "e", "r", "t", "y", "u", "i", "o", "p"], ["a", "s", "d", "f", "g", "h", "j", "k", "l"], ["z", "x", "c", "v", "b", "n", "m"]], [["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"], ["@", "#", "$", "%", "&", "*", "-", "+", "="], ["!", "?", ",", ".", ";", ":", "'"]]];
     var curKeys = keyPages[self.state.keyPage] || keyPages[0];
     for (var ri = 0; ri < curKeys.length; ri++) {
@@ -280,19 +280,19 @@ Page({
     var r4h = px(28);
     var row4 = [{
       label: "Del",
-      w: 44,
+      w: 50,
       onClick: function() {
         self._onBackspace();
       }
     }, {
       label: "\u2190",
-      w: 44,
+      w: 50,
       onClick: function() {
         self._moveCursor(-1);
       }
     }, {
       label: "\u7A7A\u683C",
-      w: 132,
+      w: 150,
       space: true,
       onClick: function() {
         if (self.state.chineseMode && self.state.pinyin) self._selectCandidate(0);
@@ -300,13 +300,13 @@ Page({
       }
     }, {
       label: "\u2192",
-      w: 44,
+      w: 50,
       onClick: function() {
         self._moveCursor(1);
       }
     }, {
       label: "\u6362\u884C",
-      w: 44,
+      w: 50,
       onClick: function() {
         self._insertChar("\n");
       }
@@ -331,13 +331,13 @@ Page({
       })(row4[ki], r4X);
       r4X += row4[ki].w + r4Gap;
     }
-    var doneY = row4Y + r4h + px(6);
+    var doneY = row4Y + r4h + px(8);
     createWidget(widget.BUTTON, {
-      x: px(80),
+      x: px(76),
       y: doneY,
-      w: px(70),
-      h: px(28),
-      radius: px(6),
+      w: px(76),
+      h: px(32),
+      radius: px(8),
       text: self.state.keyPage ? "ABC" : "123",
       text_size: px(13),
       color: th.textSecondary,
@@ -348,11 +348,11 @@ Page({
       }
     });
     createWidget(widget.BUTTON, {
-      x: px(160),
+      x: px(158),
       y: doneY,
-      w: px(160),
-      h: px(28),
-      radius: px(14),
+      w: px(170),
+      h: px(32),
+      radius: px(16),
       text: "\u5B8C\u6210",
       text_size: px(15),
       color: 16777215,
@@ -363,11 +363,11 @@ Page({
       }
     });
     self.chineseToggle = createWidget(widget.BUTTON, {
-      x: px(330),
+      x: px(334),
       y: doneY,
-      w: px(70),
-      h: px(28),
-      radius: px(6),
+      w: px(66),
+      h: px(32),
+      radius: px(8),
       text: self.state.chineseMode ? "\u4E2D" : "EN",
       text_size: px(13),
       color: 16777215,
@@ -662,11 +662,30 @@ Page({
   },
 
   // ----- 候选字 -----
+  // 候选缓存：同一拼音只算一次（组词+单字）
+  _getCandidates: function() {
+    var pinyin = (this.state.pinyin || '').toLowerCase();
+    if (this._candCache && this._candCache.pinyin === pinyin) return this._candCache.chars;
+    var cands = [];
+    var composed = composeCandidates(pinyin);
+    var firstSyl = splitSyllables(pinyin)[0] || '';
+    var firstChars = firstSyl ? getCharsByPinyin(firstSyl) : [];
+    var wholeChars = getCharsByPinyin(pinyin);
+    if (composed.length) {
+      cands = cands.concat(composed);
+      for (var i = 0; i < firstChars.length && cands.length < 8; i++) cands.push(firstChars[i]);
+    } else if (wholeChars.length) {
+      cands = wholeChars;
+    } else if (firstSyl && firstSyl !== pinyin && firstChars.length) {
+      cands = firstChars;
+    } else {
+      cands = wholeChars;
+    }
+    this._candCache = { pinyin: pinyin, chars: cands };
+    return cands;
+  },
   _updateCandidates: function() {
-    var pinyin = (this.state.pinyin || "").toLowerCase();
-    var allChars = getCharsByPinyin(pinyin);
-    var phrase = getPhraseByPinyin(pinyin);
-    if (phrase) allChars = phrase + allChars;
+    var allChars = this._getCandidates();
     this.state.candidates = allChars;
     var maxPage = Math.max(0, Math.ceil(allChars.length / 4) - 1);
     var page = this.state.candidatePage;
@@ -684,7 +703,9 @@ Page({
     var pageInfo = allChars.length > 4 ? ' ' + (page + 1) + '/' + (maxPage + 1) : ''
     if (this.pinyinText) {
       try {
-        this.pinyinText.setProperty(prop.TEXT, pinyin + pageInfo)
+        // 拼音条按音节分词显示（womende → wo men de）
+        var displayPy = splitSyllables((this.state.pinyin || '').toLowerCase()).join(' ')
+        this.pinyinText.setProperty(prop.TEXT, displayPy + pageInfo)
       } catch (e) {}
     }
   },
