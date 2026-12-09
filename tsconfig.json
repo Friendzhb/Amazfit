@@ -1,0 +1,32 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "useDefineForClassFields": true,
+    "module": "ESNext",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "skipLibCheck": true,
+    "allowJs": true,
+    "checkJs": false,
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "isolatedModules": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+    "strict": true,
+    "noUnusedLocals": false,
+    "noUnusedParameters": false,
+    "types": ["vite/client", "node"],
+    "paths": {
+      "@zos/ui": ["./src/zos/ui.ts"],
+      "@zos/utils": ["./src/zos/utils.ts"],
+      "@zos/router": ["./src/zos/router.ts"],
+      "@zos/interaction": ["./src/zos/interaction.ts"],
+      "@zos/storage": ["./src/zos/storage.ts"],
+      "@zos/alarm": ["./src/zos/alarm.ts"],
+      "@zos/sensor": ["./src/zos/sensor.ts"],
+      "@zos/display": ["./src/zos/display.ts"],
+      "@zos/ble": ["./src/zos/ble.ts"]
+    }
+  },
+  "include": ["src", "server.ts"]
+}

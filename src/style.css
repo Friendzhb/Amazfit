@@ -1,0 +1,901 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html,
+  body {
+    font-family: "Plus Jakarta Sans", "PingFang SC", "Noto Sans CJK SC",
+      "Microsoft YaHei", sans-serif;
+    background-color: #070a10;
+    color: #f1f5f9;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: "Outfit", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.studio-canvas-bg {
+  background-color: #070a10;
+  background-image: radial-gradient(
+    ellipse 80% 48% at 50% -10%,
+    rgba(30, 41, 59, 0.42) 0%,
+    rgba(7, 10, 16, 0) 72%
+  );
+}
+
+.studio-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: #1e293b transparent;
+}
+
+.studio-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.studio-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.studio-scroll::-webkit-scrollbar-thumb {
+  background-color: #1e293b;
+  border-radius: 9999px;
+}
+
+.zos-screen-viewport {
+  width: 480px;
+  height: 480px;
+  border-radius: 9999px;
+  clip-path: circle(240px at 240px 240px);
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  background-color: #080b11;
+  box-shadow: inset 0 0 22px rgba(2, 6, 23, 0.9);
+  transition: background-color 140ms linear, transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.zos-screen-viewport.zos-viewport-light {
+  background-color: #f1f5f9;
+  box-shadow: inset 0 0 18px rgba(15, 23, 42, 0.22);
+}
+
+.zos-screen-viewport.zos-target-gtr4 {
+  transform: scale(0.9708);
+}
+
+.zos-screen-glass {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 20;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.045) 0%,
+    rgba(255, 255, 255, 0) 36%
+  );
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.14),
+    inset 0 -2px 8px rgba(0, 0, 0, 0.65);
+}
+
+.zos-page-stage {
+  position: absolute;
+  inset: 0;
+  width: 480px;
+  height: 480px;
+  border-radius: 9999px;
+  transform-origin: 240px 240px;
+  will-change: transform, opacity;
+}
+
+.zos-stage-active {
+  z-index: 10;
+}
+
+.zos-stage-outgoing {
+  z-index: 6;
+  pointer-events: none;
+}
+
+.zos-scroll-plane {
+  position: absolute;
+  inset: 0;
+  width: 480px;
+  height: 480px;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.zos-scroll-plane-track,
+.zos-scroll-item,
+.zos-scroll-outgoing-layer {
+  position: absolute;
+  inset: 0;
+  width: 480px;
+  height: 480px;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.zos-scroll-plane-track .zos-btn:not(:disabled),
+.zos-scroll-plane-track .zos-wheel {
+  pointer-events: auto;
+}
+
+.zos-scroll-outgoing-layer,
+.zos-scroll-outgoing-layer .zos-btn {
+  pointer-events: none;
+}
+
+/* Circular bezel rim quadrant feedback linked directly to UP / DN / HM / BK & swipe direction */
+@keyframes zos-bezel-rim-flash {
+  0% {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  28% {
+    opacity: 0.92;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+.zos-bezel-pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 18;
+  opacity: 0;
+}
+
+.zos-bezel-pulse-up {
+  background: radial-gradient(circle at 18px 158px, rgba(245, 158, 11, 0.44) 0%, rgba(245, 158, 11, 0) 34%);
+  animation: zos-bezel-rim-flash 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.zos-bezel-pulse-down {
+  background: radial-gradient(circle at 18px 322px, rgba(245, 158, 11, 0.44) 0%, rgba(245, 158, 11, 0) 34%);
+  animation: zos-bezel-rim-flash 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.zos-bezel-pulse-home {
+  background: radial-gradient(circle at 462px 158px, rgba(245, 158, 11, 0.48) 0%, rgba(245, 158, 11, 0) 34%);
+  animation: zos-bezel-rim-flash 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.zos-bezel-pulse-back {
+  background: radial-gradient(circle at 462px 322px, rgba(148, 163, 184, 0.44) 0%, rgba(148, 163, 184, 0) 34%);
+  animation: zos-bezel-rim-flash 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.zos-bezel-pulse-left {
+  background: radial-gradient(circle at 12px 240px, rgba(56, 189, 248, 0.36) 0%, rgba(56, 189, 248, 0) 36%);
+  animation: zos-bezel-rim-flash 210ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.zos-bezel-pulse-right {
+  background: radial-gradient(circle at 468px 240px, rgba(56, 189, 248, 0.36) 0%, rgba(56, 189, 248, 0) 36%);
+  animation: zos-bezel-rim-flash 210ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* 1. Drill-down PUSH & Return POP (radial depth + lateral parallax) */
+@keyframes zos-enter-push-kf {
+  from {
+    opacity: 0.18;
+    transform: translate3d(88px, 0, 0) scale(0.93);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes zos-leave-push-kf {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(-56px, 0, 0) scale(0.93);
+  }
+}
+
+@keyframes zos-enter-pop-kf {
+  from {
+    opacity: 0.25;
+    transform: translate3d(-58px, 0, 0) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes zos-leave-pop-kf {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(92px, 0, 0) scale(0.93);
+  }
+}
+
+/* 2. Horizontal Swipe Carousel (GESTURE_LEFT / GESTURE_RIGHT) */
+@keyframes zos-enter-slide-left-kf {
+  from {
+    opacity: 0.2;
+    transform: translate3d(104px, 0, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes zos-leave-slide-left-kf {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(-104px, 0, 0) scale(0.96);
+  }
+}
+
+@keyframes zos-enter-slide-right-kf {
+  from {
+    opacity: 0.2;
+    transform: translate3d(-104px, 0, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes zos-leave-slide-right-kf {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(104px, 0, 0) scale(0.96);
+  }
+}
+
+/* 3. Vertical Crown / Hardware UP & DOWN Dial Roll */
+@keyframes zos-enter-roll-down-kf {
+  from {
+    opacity: 0.2;
+    transform: translate3d(0, 74px, 0) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes zos-leave-roll-down-kf {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, -74px, 0) scale(0.95);
+  }
+}
+
+@keyframes zos-enter-roll-up-kf {
+  from {
+    opacity: 0.2;
+    transform: translate3d(0, -74px, 0) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes zos-leave-roll-up-kf {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, 74px, 0) scale(0.95);
+  }
+}
+
+/* 4. Segmented Tab Glide (all <-> codex <-> antigravity, live <-> diff) */
+@keyframes zos-enter-tab-right-kf {
+  from {
+    opacity: 0.22;
+    transform: translate3d(44px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes zos-leave-tab-right-kf {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(-44px, 0, 0);
+  }
+}
+
+@keyframes zos-enter-tab-left-kf {
+  from {
+    opacity: 0.22;
+    transform: translate3d(-44px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes zos-leave-tab-left-kf {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(44px, 0, 0);
+  }
+}
+
+/* 5. Semantic Approval Pass / Intercept Release */
+@keyframes zos-leave-approve-pass-kf {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, -68px, 0) scale(0.94);
+  }
+}
+
+@keyframes zos-enter-approve-pass-kf {
+  from {
+    opacity: 0.25;
+    transform: translate3d(0, 36px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes zos-leave-approve-block-kf {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(-72px, 16px, 0) scale(0.93);
+  }
+}
+
+@keyframes zos-enter-approve-block-kf {
+  from {
+    opacity: 0.25;
+    transform: translate3d(36px, 0, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes zos-replace-in {
+  from {
+    opacity: 0.88;
+    transform: scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes zos-replace-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes zos-silent-sync-in {
+  from {
+    opacity: 0.96;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* 6. Elastic Boundary Edge-Bounce when UP/DN/Swipe hits first or last item */
+@keyframes zos-edge-bounce-up-kf {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  42% {
+    transform: translate3d(0, 9px, 0);
+  }
+}
+
+@keyframes zos-edge-bounce-down-kf {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  42% {
+    transform: translate3d(0, -9px, 0);
+  }
+}
+
+@keyframes zos-edge-bounce-left-kf {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  42% {
+    transform: translate3d(-9px, 0, 0);
+  }
+}
+
+@keyframes zos-edge-bounce-right-kf {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  42% {
+    transform: translate3d(9px, 0, 0);
+  }
+}
+
+.zos-enter-push {
+  animation: zos-enter-push-kf 195ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.zos-leave-push {
+  animation: zos-leave-push-kf 195ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.zos-enter-pop {
+  animation: zos-enter-pop-kf 185ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.zos-leave-pop {
+  animation: zos-leave-pop-kf 185ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.zos-enter-slide-left {
+  animation: zos-enter-slide-left-kf 185ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.zos-leave-slide-left {
+  animation: zos-leave-slide-left-kf 185ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.zos-enter-slide-right {
+  animation: zos-enter-slide-right-kf 185ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.zos-leave-slide-right {
+  animation: zos-leave-slide-right-kf 185ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.zos-enter-roll-down {
+  animation: zos-enter-roll-down-kf 185ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.zos-leave-roll-down {
+  animation: zos-leave-roll-down-kf 185ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.zos-enter-roll-up {
+  animation: zos-enter-roll-up-kf 185ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.zos-leave-roll-up {
+  animation: zos-leave-roll-up-kf 185ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.zos-enter-tab-right {
+  animation: zos-enter-tab-right-kf 165ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.zos-leave-tab-right {
+  animation: zos-leave-tab-right-kf 165ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.zos-enter-tab-left {
+  animation: zos-enter-tab-left-kf 165ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.zos-leave-tab-left {
+  animation: zos-leave-tab-left-kf 165ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.zos-enter-approve-pass {
+  animation: zos-enter-approve-pass-kf 195ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.zos-leave-approve-pass {
+  animation: zos-leave-approve-pass-kf 195ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.zos-enter-approve-block {
+  animation: zos-enter-approve-block-kf 195ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.zos-leave-approve-block {
+  animation: zos-leave-approve-block-kf 195ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.zos-anim-replace {
+  animation: zos-replace-in 125ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.zos-leave-replace {
+  animation: zos-replace-out 115ms linear both;
+}
+
+.zos-enter-silent {
+  animation: zos-silent-sync-in 110ms linear both;
+}
+
+.zos-bounce-up {
+  animation: zos-edge-bounce-up-kf 175ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.zos-bounce-down {
+  animation: zos-edge-bounce-down-kf 175ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.zos-bounce-left {
+  animation: zos-edge-bounce-left-kf 175ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.zos-bounce-right {
+  animation: zos-edge-bounce-right-kf 175ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes zos-bar-grow {
+  from {
+    transform: scaleX(0.15);
+    opacity: 0.65;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+.zos-bar-fill {
+  transform-origin: left center;
+  animation: zos-bar-grow 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.zos-widget {
+  position: absolute;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  line-height: 1.26;
+}
+
+.zos-btn {
+  cursor: pointer;
+  outline: none;
+  background: transparent;
+  font-family: inherit;
+  transition: transform 130ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 130ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 130ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.zos-btn:focus-visible {
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.92);
+}
+
+.zos-wheel {
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.zos-wheel::-webkit-scrollbar {
+  display: none;
+}
+
+.trex-octagon-stage {
+  width: 536px;
+  height: 536px;
+  filter: drop-shadow(0 22px 38px rgba(0, 0, 0, 0.72));
+}
+
+.trex-stage-viewport {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.trex-stage-assembly {
+  transform-origin: center center;
+}
+
+@media (max-width: 639px) {
+  .trex-stage-viewport {
+    height: 318px;
+    overflow: hidden;
+  }
+  .trex-stage-assembly {
+    transform: scale(0.55);
+  }
+}
+
+.hw-side-btn {
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.04) 0px,
+    rgba(255, 255, 255, 0.04) 2px,
+    transparent 2px,
+    transparent 5px
+  );
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 120ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 120ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hw-side-btn-left:active {
+  transform: translate3d(3px, 0, 0);
+}
+
+.hw-side-btn-right:active {
+  transform: translate3d(-3px, 0, 0);
+}
+
+@keyframes relay-packet-sweep {
+  0% {
+    opacity: 0;
+    transform: translate3d(-65%, 0, 0) scaleX(0.4);
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(115%, 0, 0) scaleX(0.9);
+  }
+}
+
+.relay-hop-track {
+  position: relative;
+  overflow: hidden;
+}
+
+.relay-hop-beam {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(56, 189, 248, 0.75) 50%,
+    rgba(245, 158, 11, 0.9) 80%,
+    transparent 100%
+  );
+  opacity: 0;
+  pointer-events: none;
+}
+
+.relay-hop-active .relay-hop-beam {
+  animation: relay-packet-sweep 520ms cubic-bezier(0.16, 1, 0.3, 1) 1;
+}
+
+@keyframes panel-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 5px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.panel-enter {
+  animation: panel-fade-up 170ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes zos-ring-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.zos-ring-spin {
+  animation: zos-ring-orbit 1.05s linear infinite;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+.ui-ring-spinner {
+  animation: zos-ring-orbit 1s linear infinite;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+@keyframes zos-vibrate {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  20% {
+    transform: translate3d(-2.5px, 1px, 0);
+  }
+  40% {
+    transform: translate3d(2.5px, -1px, 0);
+  }
+  60% {
+    transform: translate3d(-2px, -1.5px, 0);
+  }
+  80% {
+    transform: translate3d(2px, 1.5px, 0);
+  }
+}
+
+.zos-vibrating {
+  animation: zos-vibrate 110ms linear infinite;
+}
+
+/* Zepp OS Linear Motor Crown Detent Micro-Tick & Boundary End-Stop */
+@keyframes zos-haptic-tick-kf {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  35% {
+    transform: translate3d(0, -1.1px, 0);
+  }
+  70% {
+    transform: translate3d(0, 0.45px, 0);
+  }
+}
+
+@keyframes zos-haptic-boundary-kf {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  25% {
+    transform: translate3d(-1.6px, 0.6px, 0);
+  }
+  55% {
+    transform: translate3d(1.4px, -0.6px, 0);
+  }
+  80% {
+    transform: translate3d(-0.7px, 0, 0);
+  }
+}
+
+.zos-haptic-tick {
+  animation: zos-haptic-tick-kf 76ms cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+.zos-haptic-boundary {
+  animation: zos-haptic-boundary-kf 118ms cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+/* 12-o'clock 9-dot crown indicator arc interactive affordance & expanded touch hitbox */
+.zos-ring-dot {
+  transform-origin: 50% 50%;
+  will-change: transform, opacity;
+  z-index: 16;
+}
+
+.zos-btn.zos-ring-dot {
+  overflow: visible;
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 120ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.zos-btn.zos-ring-dot::after {
+  content: "";
+  position: absolute;
+  top: -9px;
+  bottom: -8px;
+  left: -6px;
+  right: -6px;
+  border-radius: 9999px;
+}
+
+.zos-btn.zos-ring-dot:not(:disabled):hover {
+  transform: scale(1.26);
+}
+
+.zos-btn.zos-ring-dot:not(:disabled):active {
+  transform: scale(0.88);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zos-enter-push,
+  .zos-leave-push,
+  .zos-enter-pop,
+  .zos-leave-pop,
+  .zos-enter-slide-left,
+  .zos-leave-slide-left,
+  .zos-enter-slide-right,
+  .zos-leave-slide-right,
+  .zos-enter-roll-down,
+  .zos-leave-roll-down,
+  .zos-enter-roll-up,
+  .zos-leave-roll-up,
+  .zos-enter-tab-right,
+  .zos-leave-tab-right,
+  .zos-enter-tab-left,
+  .zos-leave-tab-left,
+  .zos-enter-approve-pass,
+  .zos-leave-approve-pass,
+  .zos-enter-approve-block,
+  .zos-leave-approve-block,
+  .zos-anim-replace,
+  .zos-leave-replace,
+  .zos-enter-silent,
+  .zos-bounce-up,
+  .zos-bounce-down,
+  .zos-bounce-left,
+  .zos-bounce-right,
+  .zos-bezel-pulse-up,
+  .zos-bezel-pulse-down,
+  .zos-bezel-pulse-home,
+  .zos-bezel-pulse-back,
+  .zos-bezel-pulse-left,
+  .zos-bezel-pulse-right,
+  .zos-bar-fill,
+  .zos-ring-spin,
+  .ui-ring-spinner,
+  .panel-enter,
+  .zos-vibrating,
+  .zos-haptic-tick,
+  .zos-haptic-boundary,
+  .relay-hop-active .relay-hop-beam {
+    animation: none;
+  }
+  .zos-btn,
+  .zos-btn.zos-ring-dot,
+  .hw-side-btn {
+    transition: none;
+  }
+}

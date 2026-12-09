@@ -1,59 +1,59 @@
-import { createWidget, widget, align } from '@zos/ui'
+import { createWidget, widget, align, text_style } from '@zos/ui'
 import { px } from '@zos/utils'
-import { back, replace } from '@zos/router'
-import { theme, pressBtn } from '../utils/ui'
+import { back } from '@zos/router'
 import { keepAwake } from '../utils/display'
+import { theme, titleBar, pressBtn } from '../utils/ui'
 
 Page({
-  state: { tab: 'github' },
-
-  onInit(params) {
-    if (params) {
-      var p = typeof params === 'string' ? JSON.parse(params) : params
-      if (p.tab === 'ifdian') this.state.tab = 'ifdian'
-    }
-  },
-
   build() {
-    var self = this
     var th = theme()
-    var isIfdian = self.state.tab === 'ifdian'
     keepAwake()
 
-    // 背景
     createWidget(widget.FILL_RECT, { x: 0, y: 0, w: px(480), h: px(480), color: th.bg })
+    titleBar('免热点蓝牙架构', { size: 19, y: 24, x: 140, w: 200 })
 
-    // 标题
+    createWidget(widget.FILL_RECT, {
+      x: px(74),
+      y: px(78),
+      w: px(332),
+      h: px(276),
+      radius: px(24),
+      color: th.surface
+    })
+
+    var guideText =
+      '1. 免开热点 4 跳蓝牙链路\n' +
+      'T-Rex 3 (180B 分片) ⇄ 手机 Zepp ⇄ relay-server :8787 ⇄ desktop-agent\n\n' +
+      '2. 电脑端三引擎适配\n' +
+      'Codex · Claude · Antigravity\n' +
+      'node desktop-agent/agent.mjs\n\n' +
+      '3. 圆屏与实体键操作\n' +
+      '左侧 UP/DOWN 滚轮翻阅，左右滑切标签，右侧 BACK 或右滑返回。'
+
     createWidget(widget.TEXT, {
-      x: px(80), y: px(36), w: px(320), h: px(34),
-      text_size: px(20), color: th.text, align_h: align.CENTER_H, align_v: align.CENTER_V,
-      text: isIfdian ? '赞赏支持' : '开源项目'
+      x: px(92),
+      y: px(96),
+      w: px(296),
+      h: px(242),
+      text_size: px(14),
+      color: th.text,
+      align_h: align.LEFT,
+      align_v: align.TOP,
+      text_style: text_style.WRAP,
+      text: guideText
     })
 
-    // Tab 切换：开源项目 / 赞赏支持（BUTTON 方案，稳定可靠）
-    pressBtn({ x: 80, y: 74, w: 150, h: 30, radius: 8, text: '开源项目', textSize: 14, kind: isIfdian ? 'neutral' : 'accent', color: isIfdian ? th.textSecondary : 0xffffff, onClick: function() {
-      if (self.state.tab !== 'github') replace({ url: 'page/about', params: JSON.stringify({ tab: 'github' }), anim: false })
-    } })
-    pressBtn({ x: 250, y: 74, w: 150, h: 30, radius: 8, text: '赞赏支持', textSize: 14, kind: isIfdian ? 'accent' : 'neutral', color: isIfdian ? 0xffffff : th.textSecondary, onClick: function() {
-      if (self.state.tab !== 'ifdian') replace({ url: 'page/about', params: JSON.stringify({ tab: 'ifdian' }), anim: false })
-    } })
-
-    // 二维码（黑白 QR 需要浅色底板才能扫）
-    createWidget(widget.FILL_RECT, { x: px(118), y: px(114), w: px(244), h: px(244), radius: px(16), color: 0xffffff })
-    createWidget(widget.IMG, {
-      x: px(124), y: px(120), w: px(232), h: px(232),
-      src: isIfdian ? 'ifdian_qr.png' : 'github_qr.png'
+    pressBtn({
+      x: 168,
+      y: 376,
+      w: 144,
+      h: 36,
+      radius: 18,
+      text: '返回',
+      textSize: 15,
+      kind: 'accent',
+      onClick: function() { back() }
     })
-
-    // 提示
-    createWidget(widget.TEXT, {
-      x: px(60), y: px(372), w: px(360), h: px(28),
-      text_size: px(15), color: th.textSecondary, align_h: align.CENTER_H, align_v: align.CENTER_V,
-      text: isIfdian ? '扫码赞赏支持开发者' : '扫码访问 GitHub 仓库'
-    })
-
-    // 返回
-    pressBtn({ x: 180, y: 408, w: 120, h: 32, radius: 8, text: '返回', textSize: 15, kind: 'neutral', onClick: function() { back() } })
   },
 
   onDestroy() {}

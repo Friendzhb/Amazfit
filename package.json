@@ -3,9 +3,14 @@
   "version": "2.2.0",
   "description": "环间便签 - 华米手表备忘录",
   "scripts": {
-    "build": "npx zeus build",
-    "dev": "npx zeus dev",
-    "preview": "npx zeus preview"
+    "dev": "tsx server.ts",
+    "build": "vite build",
+    "start": "node server.ts",
+    "lint": "tsc --noEmit",
+    "preview": "vite preview --host 0.0.0.0 --port 3000",
+    "test": "npx --yes tsx --test src/zos/runtime.test.ts",
+    "build:zeus": "npx zeus build",
+    "preview:zeus": "npx zeus preview"
   },
   "devDependencies": {
     "@zeppos/zeus-cli": "^1.9.3"
@@ -15,5 +20,15 @@
   },
   "_moduleAliases": {
     "zeppos-app-utils": "node_modules/@zeppos/zeus-cli/private-modules/zeppos-app-utils"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.6",
+    "express": "^5.3.0",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8"
   }
 }

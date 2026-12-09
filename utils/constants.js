@@ -1,42 +1,53 @@
-// 配色系统 v5 ——「环」大厂风设计语言
-// 深色 OLED：底色近黑 + 卡片用明显灰蓝（对比突出）+ 暖琥珀品牌强调
-// 层级：bg(近黑) → surface(卡片，明显灰) → surfaceAlt(次级面板) → text(主文字)
+// 配色系统 —— 环间智控 (RingPilot) T-Rex 3 战术暗色/浅色主题
+// 深色 AMOLED：纯正深空底色 + 高对比石板灰蓝面板 + 战术琥珀主色 + Codex翠绿 / Claude暖橙 / Antigravity天青 三引擎色标
 export const THEMES = {
   dark: {
-    bg: 0x0a0e14,          // 近黑（略亮，保证与卡片对比）
-    surface: 0x1e2631,     // 卡片（明显灰蓝，与 bg 拉开对比）
-    surfaceAlt: 0x28323f,  // 次级面板/键盘区
-    text: 0xf2f5f9,        // 主文字
-    textSecondary: 0x96a1b0, // 次级文字（更亮一点）
-    accent: 0xffb347,      // 品牌：暖琥珀
-    accentPress: 0xff9a26,
-    keyboardKey: 0x28323f, // 键盘键面
-    keyboardKeyText: 0xe2e9f2, // 键面文字
-    pin: 0xffb347,
-    important: 0xff5c5c,
-    success: 0x53d769,
-    category: 0x4fc3f7,
-    border: 0x33404e,      // 分隔/描边（提亮）
-    cardBg: 0x1e2631,
+    bg: 0x080b11,
+    surface: 0x151c27,
+    surfaceAlt: 0x202a38,
+    trackBg: 0x101620,
+    hairline: 0x1b2433,
+    text: 0xf8fafc,
+    textNarration: 0xdce5f2,
+    textSecondary: 0x8b9bb0,
+    accent: 0xf59e0b,
+    accentPress: 0xd97706,
+    codex: 0x34d399,       // Codex 引擎标识色（翠绿）
+    claude: 0xfb923c,      // Claude 引擎标识色（暖珊瑚橙）
+    antigravity: 0x38bdf8, // Antigravity 引擎标识色（天青）
+    approval: 0xf87171,    // 待审批高优警示红
+    keyboardKey: 0x1e2736,
+    keyboardKeyText: 0xe8eff7,
+    pin: 0xf59e0b,
+    important: 0xf87171,
+    success: 0x34d399,
+    border: 0x2a3648,
+    cardBg: 0x151c27,
     scrim: 0x000000
   },
   light: {
-    bg: 0xedeff2,
+    bg: 0xf1f5f9,
     surface: 0xffffff,
-    surfaceAlt: 0xe8ebef,
-    text: 0x1a202b,
-    textSecondary: 0x64707f,
-    accent: 0xe8951f,
-    accentPress: 0xc97d12,
-    keyboardKey: 0xe6e9ed,
-    keyboardKeyText: 0x2a313c,
-    pin: 0xe8951f,
-    important: 0xe5392f,
-    success: 0x2e9e5b,
-    category: 0x0097a7,
-    border: 0xd3d9e0,
+    surfaceAlt: 0xe2e8f0,
+    trackBg: 0xe2e8f0,
+    hairline: 0xd5dee9,
+    text: 0x0f172a,
+    textNarration: 0x1e293b,
+    textSecondary: 0x475569,
+    accent: 0xb45309,
+    accentPress: 0x92400e,
+    codex: 0x047857,
+    claude: 0xc2410c,
+    antigravity: 0x0369a1,
+    approval: 0xb91c1c,
+    keyboardKey: 0xe2e8f0,
+    keyboardKeyText: 0x0f172a,
+    pin: 0xb45309,
+    important: 0xb91c1c,
+    success: 0x047857,
+    border: 0xcbd5e1,
     cardBg: 0xffffff,
-    scrim: 0x1a202b
+    scrim: 0x0f172a
   }
 }
 
@@ -48,18 +59,8 @@ export const SCREEN = {
   radius: 240
 }
 
-// 圆屏安全区：圆心(240,240) r=240
 export const SAFE = {
   top: { maxW: 280, x: 100 },
-  mid: { margin: 60, x: 60, w: 360 },
-  bottom: { y: 400, h: 32, maxTotalW: 276, startX: 102 }
-}
-
-// 字号梯度
-export const TYPE = {
-  hero: 24,
-  title: 18,
-  body: 16,
-  small: 13,
-  tiny: 11
+  mid: { margin: 56, x: 56, w: 368 },
+  bottom: { y: 402, h: 32, maxTotalW: 268, startX: 106 }
 }

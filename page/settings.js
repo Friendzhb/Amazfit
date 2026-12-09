@@ -2,56 +2,162 @@ import { createWidget, widget, align } from '@zos/ui'
 import { px } from '@zos/utils'
 import { back, replace, push } from '@zos/router'
 import { storage } from '../utils/storage'
+import { bridge } from '../utils/bridge'
 import { keepAwake } from '../utils/display'
-import { theme, titleBar, confirmOverlay, pressBtn } from '../utils/ui'
+import { theme, titleBar, confirmOverlay, pressBtn, truncate } from '../utils/ui'
 
 Page({
   build() {
     var th = theme()
     keepAwake()
-    var notes = storage.getNotes()
 
+    var gw = bridge.getGateway()
+    var isLan = gw.mode === 'lan_direct'
     createWidget(widget.FILL_RECT, { x: 0, y: 0, w: px(480), h: px(480), color: th.bg })
+    titleBar('终端设置', { size: 20, y: 24, x: 140, w: 200 })
 
-    titleBar('设置', { size: 26 })
+    // 纺锤形五档圆弧包络设置行：赤道位（第 3/4 行）加宽至 368px，顶部与底部自然内收
+    var rows = [
+      {
+        x: 84,
+        y: 80,
+        w: 312,
+        label: isLan ? '局域网地址' : '云中继地址',
+        btnText: truncate(gw.host + ':' + gw.port, 14),
+        btnW: 152,
+        btnKind: 'neutral',
+        btnColor: th.accent,
+        textSize: 12,
+        onClick: function() { push({ url: 'page/lan-config', anim: true }) }
+      },
+      {
+        x: 68,
+        y: 128,
+        w: 344,
+        label: '审批震动唤醒',
+        btnText: gw.autoVibrate ? '已开启' : '已静音',
+        btnW: 136,
+        btnKind: gw.autoVibrate ? 'codex' : 'neutral',
+        textSize: 13,
+        onClick: function() {
+          var nextGw = bridge.getGateway()
+          nextGw.autoVibrate = !nextGw.autoVibrate
+          bridge.saveGateway(nextGw)
+          replace({ url: 'page/settings', anim: false, motion: 'silent' })
+        }
+      },
+      {
+        x: 56,
+        y: 176,
+        w: 368,
+        label: '显示主题',
+        btnText: storage.getTheme() === 'light' ? '浅色高反差' : 'AMOLED 深色',
+        btnW: 144,
+        btnKind: 'neutral',
+        textSize: 13,
+        onClick: function() {
+          var cur = storage.getTheme() || 'dark'
+          storage.setTheme(cur === 'dark' ? 'light' : 'dark')
+          replace({ url: 'page/settings', anim: false, motion: 'silent' })
+        }
+      },
+      {
+        x: 56,
+        y: 224,
+        w: 368,
+        label: '远控统计',
+        btnText: '查看数据',
+        btnW: 144,
+        btnKind: 'neutral',
+        textSize: 13,
+        onClick: function() { push({ url: 'page/stats', anim: true }) }
+      },
+      {
+        x: 68,
+        y: 272,
+        w: 344,
+        label: '桥接架构',
+        btnText: '连接指南',
+        btnW: 136,
+        btnKind: 'neutral',
+        textSize: 13,
+        onClick: function() { push({ url: 'page/about', anim: true }) }
+      }
+    ]
 
-    // 便签总数
-    createWidget(widget.TEXT, { x: px(100), y: px(96), w: px(140), h: px(36), text_size: px(18), color: th.text, align_h: align.LEFT, align_v: align.CENTER_V, text: '便签总数' })
-    createWidget(widget.TEXT, { x: px(250), y: px(96), w: px(120), h: px(36), text_size: px(16), color: th.textSecondary, align_h: align.CENTER_H, align_v: align.CENTER_V, text: notes.length + ' 条' })
-
-    // 清空数据（二次确认）
-    createWidget(widget.TEXT, { x: px(100), y: px(152), w: px(140), h: px(36), text_size: px(18), color: th.text, align_h: align.LEFT, align_v: align.CENTER_V, text: '清空数据' })
-    pressBtn({ x: 250, y: 152, w: 120, h: 36, radius: 8, text: '清空所有', textSize: 14, kind: 'danger', onClick: function() {
-      confirmOverlay({
-        title: '清空所有便签',
-        message: '此操作不可撤销',
-        confirmText: '确认清空',
-        onConfirm: function() { storage.clearAllData(); back() },
-        onCancel: function() { replace({ url: 'page/settings', anim: false }) }
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i]
+      createWidget(widget.FILL_RECT, {
+        x: px(r.x),
+        y: px(r.y),
+        w: px(r.w),
+        h: px(40),
+        radius: px(16),
+        color: th.surface
       })
-    } })
+      createWidget(widget.TEXT, {
+        x: px(r.x + 16),
+        y: px(r.y),
+        w: px(r.w - r.btnW - 28),
+        h: px(40),
+        text_size: px(15),
+        color: th.text,
+        align_h: align.LEFT,
+        align_v: align.CENTER_V,
+        text: r.label
+      })
+      pressBtn({
+        x: r.x + r.w - r.btnW - 6,
+        y: r.y + 4,
+        w: r.btnW,
+        h: 32,
+        radius: 13,
+        text: r.btnText,
+        textSize: r.textSize,
+        kind: r.btnKind,
+        color: r.btnColor,
+        onClick: r.onClick
+      })
+    }
 
-    // 主题切换（深色 / 浅色）
-    createWidget(widget.TEXT, { x: px(100), y: px(208), w: px(140), h: px(36), text_size: px(18), color: th.text, align_h: align.LEFT, align_v: align.CENTER_V, text: '主题' })
-    pressBtn({ x: 250, y: 208, w: 120, h: 36, radius: 8, text: (storage.getTheme() === 'light' ? '浅色' : '深色'), textSize: 14, kind: 'neutral', onClick: function() {
-      var cur = storage.getTheme() || 'dark'
-      storage.setTheme(cur === 'dark' ? 'light' : 'dark')
-      replace({ url: 'page/settings', anim: false })
-    } })
+    // 6 点钟圆底双键（x=114..366, 圆角 18）
+    pressBtn({
+      x: 114,
+      y: 344,
+      w: 120,
+      h: 36,
+      radius: 18,
+      text: '重置会话',
+      textSize: 13,
+      kind: 'danger',
+      onClick: function() {
+        confirmOverlay({
+          title: '重置本地状态',
+          message: '恢复默认会话与宏预设',
+          confirmText: '确认重置',
+          onConfirm: function() {
+            bridge.resetAllData()
+            back({ motion: 'pop' })
+          },
+          onCancel: function() {
+            replace({ url: 'page/settings', anim: false, motion: 'silent' })
+          }
+        })
+      }
+    })
 
-    // 提醒管理
-    createWidget(widget.TEXT, { x: px(100), y: px(246), w: px(140), h: px(36), text_size: px(18), color: th.text, align_h: align.LEFT, align_v: align.CENTER_V, text: '提醒管理' })
-    pressBtn({ x: 250, y: 246, w: 120, h: 36, radius: 8, text: '打开', textSize: 14, kind: 'neutral', onClick: function() { push({ url: 'page/alarm-list', anim: true }) } })
-
-    // 关于 / 开源项目（二维码入口）
-    createWidget(widget.TEXT, { x: px(100), y: px(288), w: px(140), h: px(36), text_size: px(18), color: th.text, align_h: align.LEFT, align_v: align.CENTER_V, text: '开源项目' })
-    pressBtn({ x: 250, y: 288, w: 120, h: 36, radius: 8, text: '二维码', textSize: 14, kind: 'neutral', onClick: function() { push({ url: 'page/about', anim: false }) } })
-
-    // 使用统计
-    pressBtn({ x: 100, y: 332, w: 120, h: 36, radius: 8, text: '使用统计', textSize: 14, kind: 'neutral', onClick: function() { push({ url: 'page/stats', anim: true }) } })
-    pressBtn({ x: 250, y: 332, w: 120, h: 36, radius: 8, text: '返回', textSize: 14, kind: 'neutral', color: th.textSecondary, onClick: function() { back() } })
-
-    // 版本
+    pressBtn({
+      x: 246,
+      y: 344,
+      w: 120,
+      h: 36,
+      radius: 18,
+      text: '返回主页',
+      textSize: 13,
+      kind: 'neutral',
+      color: th.textSecondary,
+      onClick: function() { back() }
+    })
   },
 
   onDestroy() {}

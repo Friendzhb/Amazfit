@@ -1,35 +1,77 @@
 import { createWidget, widget, align } from '@zos/ui'
 import { px } from '@zos/utils'
 import { back } from '@zos/router'
-import { localStorage } from '@zos/storage'
-import { storage } from '../utils/storage'
+import { bridge } from '../utils/bridge'
 import { keepAwake } from '../utils/display'
 import { theme, titleBar, pressBtn } from '../utils/ui'
 
 Page({
   build() {
-    var th = theme(), notes = storage.getNotes(), cats = storage.getCategories(), reminders = []
-    try { var raw = localStorage.getItem('rn_reminders'); reminders = raw ? JSON.parse(raw) : [] } catch (e) {}
-    reminders = Array.isArray(reminders) ? reminders.filter(function(r) { return r && r.reminderTime > Date.now() }) : []
+    var th = theme()
     keepAwake()
+
+    var m = bridge.getMetrics()
+    var gw = bridge.getGateway()
     createWidget(widget.FILL_RECT, { x: 0, y: 0, w: px(480), h: px(480), color: th.bg })
-    titleBar('使用统计', { size: 24 })
-    var pinned = 0, important = 0
-    for (var i = 0; i < notes.length; i++) { if (notes[i].pinned) pinned++; if (notes[i].important) important++ }
+    titleBar('远控统计', { size: 20, y: 24, x: 140, w: 200 })
+
     var rows = [
-      ['便签总数', notes.length + ' 条'],
-      ['分类数量', cats.length + ' 个'],
-      ['置顶便签', pinned + ' 条'],
-      ['重要便签', important + ' 条'],
-      ['待提醒', reminders.length + ' 条']
+      { label: 'Codex 下发次数', val: (m.codexDispatched || 0) + ' 次', col: th.codex, x: 92, w: 296 },
+      { label: 'Claude 下发次数', val: (m.claudeDispatched || 0) + ' 次', col: th.claude, x: 66, w: 348 },
+      { label: 'Antigravity 下发', val: (m.antigravityDispatched || 0) + ' 次', col: th.antigravity, x: 52, w: 376 },
+      { label: '腕端已批准动作', val: (m.approvedCount || 0) + ' 次', col: th.accent, x: 48, w: 384 },
+      { label: '腕端已拦截动作', val: (m.rejectedCount || 0) + ' 次', col: th.approval, x: 58, w: 364 },
+      { label: '链路往返延迟', val: gw.connected ? (gw.latencyMs + ' ms') : '离线', col: th.text, x: 80, w: 320 }
     ]
-    for (var j = 0; j < rows.length; j++) {
-      var y = 100 + j * 48
-      createWidget(widget.FILL_RECT, { x: px(78), y: px(y), w: px(324), h: px(38), radius: px(9), color: th.surface })
-      createWidget(widget.TEXT, { x: px(96), y: px(y), w: px(150), h: px(38), text_size: px(15), color: th.text, align_h: align.LEFT, align_v: align.CENTER_V, text: rows[j][0] })
-      createWidget(widget.TEXT, { x: px(270), y: px(y), w: px(110), h: px(38), text_size: px(15), color: th.accent, align_h: align.RIGHT, align_v: align.CENTER_V, text: rows[j][1] })
+
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i]
+      var y = 76 + i * 46
+      createWidget(widget.FILL_RECT, {
+        x: px(r.x),
+        y: px(y),
+        w: px(r.w),
+        h: px(38),
+        radius: px(15),
+        color: th.surface
+      })
+      createWidget(widget.TEXT, {
+        x: px(r.x + 18),
+        y: px(y),
+        w: px(r.w - 130),
+        h: px(38),
+        text_size: px(14),
+        color: th.text,
+        align_h: align.LEFT,
+        align_v: align.CENTER_V,
+        text: r.label
+      })
+      createWidget(widget.TEXT, {
+        x: px(r.x + r.w - 112),
+        y: px(y),
+        w: px(94),
+        h: px(38),
+        text_size: px(14),
+        color: r.col,
+        align_h: align.RIGHT,
+        align_v: align.CENTER_V,
+        text: r.val
+      })
     }
-    pressBtn({ x: 180, y: 390, w: 120, h: 38, radius: 10, text: '返回', textSize: 16, kind: 'neutral', color: th.textSecondary, onClick: function() { back() } })
+
+    pressBtn({
+      x: 168,
+      y: 378,
+      w: 144,
+      h: 36,
+      radius: 18,
+      text: '返回',
+      textSize: 15,
+      kind: 'neutral',
+      color: th.textSecondary,
+      onClick: function() { back() }
+    })
   },
+
   onDestroy() {}
 })
