@@ -26,17 +26,17 @@ Page({
   build() {
     var selection = this.selection || {}
     var colors = watchSurface()
-    var header = watchText(93, 37, 294, 40, 27, colors.accent, '')
-    var heading = watchText(69, 83, 342, 40, 31, colors.text, '')
+    var header = watchText(104, 40, 272, 38, 27, colors.accent, '')
+    var heading = watchText(76, 82, 328, 38, 30, colors.text, '')
     var body = [136, 170, 204, 238, 272, 306].map(function(y) {
       return watchText(62, y, 356, 34, 24, colors.text, '')
     })
-    var prev = watchButton(109, 348, 90, 40, '上页', function() { move(-1) })
-    var counter = watchText(198, 348, 84, 40, 21, colors.textSecondary, '')
-    var next = watchButton(281, 348, 90, 40, '下页', function() { move(1) })
-    var updatesTab = watchButton(94, 386, 110, 43, '进度播报', function() { select('commentary') }, 'accent')
-    var activityTab = watchButton(210, 386, 110, 43, '活动记录', function() { select('activity') })
-    watchButton(326, 386, 60, 43, '返回', function() { back() })
+    var prev = watchButton(110, 344, 88, 38, '上页', function() { move(-1) })
+    var counter = watchText(198, 344, 84, 38, 21, colors.textSecondary, '')
+    var next = watchButton(282, 344, 88, 38, '下页', function() { move(1) })
+    var updatesTab = watchButton(100, 389, 104, 41, '进度播报', function() { select('commentary') }, 'accent')
+    var activityTab = watchButton(208, 389, 104, 41, '活动记录', function() { select('activity') })
+    watchButton(316, 389, 64, 41, '返回', function() { back() })
     var mode = 'overview'
     var autoShowUpdates = true
     var reading = []
@@ -81,6 +81,8 @@ Page({
       counter.text(pages > 1 ? (page + 1) + '/' + pages : (activity || commentary ? recent.length + ' 条' : ''))
       updatesTab.text(commentary ? '任务概况' : '进度播报')
       activityTab.text(activity ? '任务概况' : '活动记录')
+      if (updatesTab.active) updatesTab.active(!activity)
+      if (activityTab.active) activityTab.active(activity)
       updatesTab.visible(!!session)
       activityTab.visible(!!session)
     }
@@ -94,8 +96,30 @@ Page({
       }
       render()
     })
+    var modes = ['overview', 'commentary', 'activity']
     this.clearNavigation = onNavCrownOrKey({ enableGesture: true,
-      onUp: function() { move(-1) }, onDown: function() { move(1) } })
+      onUp: function() { move(-1) }, onDown: function() { move(1) },
+      onLeft: function() {
+        var idx = modes.indexOf(mode)
+        if (idx < modes.length - 1) {
+          autoShowUpdates = false
+          mode = modes[idx + 1]
+          page = 0
+          render()
+        }
+        return true
+      },
+      onRight: function() {
+        var idx = modes.indexOf(mode)
+        if (idx > 0) {
+          autoShowUpdates = false
+          mode = modes[idx - 1]
+          page = 0
+          render()
+          return true
+        }
+        return false
+      } })
   },
 
   onDestroy() {

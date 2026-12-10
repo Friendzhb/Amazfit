@@ -225,6 +225,8 @@ Page({
           kind: active ? f.kind : 'ghost',
           normal_color: active ? undefined : (th.trackBg || th.surface),
           color: active ? undefined : th.textSecondary,
+          tabGroup: 'home-filter',
+          tabActive: active,
           onClick: function() {
             if (active) return
             var dirMotion = idx > curFilterIdx ? 'tab-right' : 'tab-left'

@@ -4,7 +4,8 @@ import {
   setBridgeInterceptor,
   type BleRpcPacket,
 } from '../zos/ble';
-import { rebuildCurrentPage } from '../zos/router';
+import { getRouteStack, rebuildCurrentPage } from '../zos/router';
+import { isReactiveMonitorRoute } from './watchMonitorBridge';
 import { bridge } from '../../utils/bridge.js';
 
 export type BridgeTransportMode = 'relay_sandbox' | 'server_relay_api';
@@ -106,6 +107,14 @@ function activeRevision(): number {
 function emitChange(): void {
   for (const fn of listeners) {
     fn();
+  }
+}
+
+function rebuildWatchIfLegacyRoute(): void {
+  const stack = getRouteStack();
+  const topUrl = stack[stack.length - 1]?.url || '';
+  if (!isReactiveMonitorRoute(topUrl)) {
+    rebuildCurrentPage();
   }
 }
 
@@ -294,7 +303,7 @@ export async function refreshServerRelayState(): Promise<void> {
         rev: lastServerRevision,
         latencyMs: rtt,
       });
-      rebuildCurrentPage();
+      rebuildWatchIfLegacyRoute();
       emitChange();
       return;
     }
@@ -322,7 +331,7 @@ export async function refreshServerRelayState(): Promise<void> {
         rev: lastServerRevision || 1,
         latencyMs: rtt,
       });
-      rebuildCurrentPage();
+      rebuildWatchIfLegacyRoute();
     }
     emitChange();
   } catch {
@@ -520,7 +529,7 @@ export async function pushLiveNarrationToWatch(
   if (targetId) {
     bridge.setAwaitingPush(targetId, true, inFlightLabel);
   }
-  rebuildCurrentPage();
+  rebuildWatchIfLegacyRoute();
   emitChange();
 
   try {
@@ -628,7 +637,7 @@ export async function pushLiveNarrationToWatch(
     if (targetId) {
       bridge.setAwaitingPush(targetId, false);
     }
-    rebuildCurrentPage();
+    rebuildWatchIfLegacyRoute();
     emitChange();
   }
 }
@@ -744,7 +753,7 @@ export function initWorkbenchBridge(): void {
           rev: sandboxRevision,
           latencyMs: 14,
         });
-        rebuildCurrentPage();
+        rebuildWatchIfLegacyRoute();
       }, 680);
       return null;
     }
@@ -775,7 +784,7 @@ export function initWorkbenchBridge(): void {
             rev: sandboxRevision,
             latencyMs: 13,
           });
-          rebuildCurrentPage();
+          rebuildWatchIfLegacyRoute();
         }, 680);
       }
       return null;
@@ -807,7 +816,7 @@ export function initWorkbenchBridge(): void {
             rev: sandboxRevision,
             latencyMs: 13,
           });
-          rebuildCurrentPage();
+          rebuildWatchIfLegacyRoute();
         }, 680);
       }
       return null;

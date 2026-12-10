@@ -170,6 +170,8 @@ Page({
           kind: tabKind,
           normal_color: isCur ? undefined : (th.trackBg || th.surface),
           color: isCur ? undefined : th.textSecondary,
+          tabGroup: 'logs-step',
+          tabActive: isCur,
           onClick: function() {
             if (isCur) return
             hapticCrownTick()

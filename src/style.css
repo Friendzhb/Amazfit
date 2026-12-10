@@ -1,20 +1,58 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+:root {
+  --apple-spring: linear(
+    0,
+    0.012,
+    0.049,
+    0.106,
+    0.179,
+    0.263,
+    0.354,
+    0.447,
+    0.538,
+    0.625,
+    0.704,
+    0.775,
+    0.836,
+    0.888,
+    0.93,
+    0.962,
+    0.986,
+    1.003,
+    1.013,
+    1.018,
+    1.019,
+    1.017,
+    1.013,
+    1.009,
+    1.005,
+    1.002,
+    1
+  );
+  --apple-ease-fluid: cubic-bezier(0.22, 1, 0.36, 1);
+  --glass-sheen-x: 34%;
+  --glass-sheen-y: 26%;
+}
+
 @layer base {
   html,
   body {
-    font-family: "Plus Jakarta Sans", "PingFang SC", "Noto Sans CJK SC",
-      "Microsoft YaHei", sans-serif;
-    background-color: #070a10;
-    color: #f1f5f9;
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "PingFang SC",
+      "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+    background-color: #000000;
+    color: #f4f4f5;
+    letter-spacing: 0.004em;
   }
 
   h1,
   h2,
   h3,
   .font-display {
-    font-family: "Outfit", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+    font-family: "Outfit", -apple-system, BlinkMacSystemFont, "PingFang SC",
+      "Noto Sans CJK SC", sans-serif;
+    letter-spacing: -0.014em;
   }
 
   code,
@@ -26,17 +64,137 @@
 }
 
 .studio-canvas-bg {
-  background-color: #070a10;
-  background-image: radial-gradient(
-    ellipse 80% 48% at 50% -10%,
-    rgba(30, 41, 59, 0.42) 0%,
-    rgba(7, 10, 16, 0) 72%
+  background-color: #000000;
+}
+
+/* Apple OLED Pure-Black & Obsidian Elevated Material System */
+.apple-header-glass {
+  background-color: rgba(0, 0, 0, 0.86);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.085);
+}
+
+.apple-surface {
+  background: linear-gradient(180deg, #0e0f12 0%, #090a0c 100%);
+  border: 1px solid rgba(255, 255, 255, 0.088);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.055);
+}
+
+.apple-subbar {
+  background-color: rgba(255, 255, 255, 0.016);
+}
+
+.apple-code-well {
+  background-color: #050507;
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.65);
+}
+
+.apple-seg-track {
+  background-color: #040406;
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.72);
+}
+
+.apple-seg-platter {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.145) 0%,
+    rgba(255, 255, 255, 0.09) 100%
   );
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 2px 7px rgba(0, 0, 0, 0.38);
+}
+
+.apple-seg-platter-accent {
+  background: linear-gradient(180deg, #fcd34d 0%, #f59e0b 100%);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    0 2px 8px rgba(245, 158, 11, 0.28);
+}
+
+.apple-btn-primary {
+  background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
+  color: #09090b;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36),
+    0 3px 10px rgba(245, 158, 11, 0.22);
+}
+
+.apple-btn-primary:hover {
+  filter: brightness(1.05);
+}
+
+.apple-btn-secondary {
+  background: rgba(255, 255, 255, 0.062);
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.apple-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.102);
+  border-color: rgba(255, 255, 255, 0.145);
+}
+
+.apple-input {
+  background-color: rgba(0, 0, 0, 0.38);
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45);
+  transition: border-color 140ms var(--apple-ease-fluid),
+    box-shadow 140ms var(--apple-ease-fluid),
+    background-color 140ms var(--apple-ease-fluid);
+}
+
+.apple-input:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.apple-input:focus {
+  background-color: rgba(0, 0, 0, 0.52);
+  border-color: rgba(251, 191, 36, 0.72);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.34),
+    0 0 0 3px rgba(251, 191, 36, 0.14);
+}
+
+.apple-input-error {
+  border-color: rgba(251, 113, 133, 0.8);
+}
+
+.apple-row-platter {
+  position: absolute;
+  inset: 4px 6px;
+  border-radius: 12px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.075) 0%,
+    rgba(255, 255, 255, 0.042) 100%
+  );
+  border: 1px solid rgba(251, 191, 36, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.095),
+    0 4px 12px -4px rgba(0, 0, 0, 0.44);
+  pointer-events: none;
+  z-index: 0;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.apple-cell-interactive {
+  transition: background-color 145ms var(--apple-ease-fluid),
+    transform 165ms var(--apple-spring, var(--apple-ease-fluid));
+}
+
+.apple-cell-interactive:hover {
+  background-color: rgba(255, 255, 255, 0.036);
+}
+
+.apple-cell-interactive:active {
+  transform: scale(0.99);
 }
 
 .studio-scroll {
   scrollbar-width: thin;
-  scrollbar-color: #1e293b transparent;
+  scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
 }
 
 .studio-scroll::-webkit-scrollbar {
@@ -49,47 +207,131 @@
 }
 
 .studio-scroll::-webkit-scrollbar-thumb {
-  background-color: #1e293b;
+  background-color: rgba(255, 255, 255, 0.14);
   border-radius: 9999px;
 }
 
 .zos-screen-viewport {
   width: 480px;
   height: 480px;
-  border-radius: 9999px;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
   clip-path: circle(240px at 240px 240px);
+  -webkit-mask-image: -webkit-radial-gradient(white, black);
   position: relative;
   overflow: hidden;
+  overflow: clip;
+  isolation: isolate;
+  contain: layout paint size;
+  flex-shrink: 0;
   user-select: none;
   -webkit-user-select: none;
   touch-action: none;
-  background-color: #080b11;
-  box-shadow: inset 0 0 22px rgba(2, 6, 23, 0.9);
+  background-color: #000000;
+  background-image: none;
+  box-shadow: none;
+  cursor: grab;
+  transform: scale(var(--watch-screen-res-scale, 1));
+  transform-origin: 240px 240px;
   transition: background-color 140ms linear, transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.zos-screen-viewport.zos-dragging {
+  cursor: grabbing;
 }
 
 .zos-screen-viewport.zos-viewport-light {
   background-color: #f1f5f9;
+  background-image: radial-gradient(
+    circle at 50% 30%,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(241, 245, 249, 0.98) 76%
+  );
   box-shadow: inset 0 0 18px rgba(15, 23, 42, 0.22);
 }
 
 .zos-screen-viewport.zos-target-gtr4 {
-  transform: scale(0.9708);
+  --watch-screen-res-scale: 0.970833;
+}
+
+/* 3-o'clock Circular AMOLED Rim Pagination Track & Rotating Active Arc */
+.zos-rim-progress-overlay {
+  position: absolute;
+  inset: 0;
+  width: 480px;
+  height: 480px;
+  pointer-events: none;
+  z-index: 17;
+  opacity: 0;
+  transition: opacity 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.zos-rim-progress-overlay.zos-rim-progress-visible {
+  opacity: 1;
+}
+
+.zos-rim-progress-track {
+  fill: none;
+  stroke: rgba(148, 163, 184, 0.24);
+  stroke-width: 3.1;
+  stroke-linecap: round;
+}
+
+.zos-viewport-light .zos-rim-progress-track {
+  stroke: rgba(51, 65, 85, 0.22);
+}
+
+.zos-rim-progress-thumb {
+  transform-origin: 240px 240px;
+  will-change: transform;
+}
+
+.zos-rim-progress-thumb-path {
+  fill: none;
+  stroke: #f59e0b;
+  stroke-width: 4;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 5px rgba(245, 158, 11, 0.44));
 }
 
 .zos-screen-glass {
   position: absolute;
   inset: 0;
-  border-radius: 9999px;
+  border-radius: 50%;
   pointer-events: none;
   z-index: 20;
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.045) 0%,
-    rgba(255, 255, 255, 0) 36%
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(0, 0, 0, 0) 93%,
+    rgba(255, 255, 255, 0.055) 100%
   );
-  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.14),
-    inset 0 -2px 8px rgba(0, 0, 0, 0.65);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.055),
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.12);
+}
+
+.zos-touch-ripple {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 92px;
+  height: 92px;
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 19;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.25) 0%,
+    rgba(251, 191, 36, 0.11) 42%,
+    rgba(255, 255, 255, 0) 72%
+  );
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+.zos-viewport-light .zos-screen-glass {
+  box-shadow: inset 0 0 0 1.5px rgba(15, 23, 42, 0.18),
+    inset 0 1px 2px rgba(255, 255, 255, 0.55),
+    inset 0 -2px 8px rgba(15, 23, 42, 0.14);
 }
 
 .zos-page-stage {
@@ -97,7 +339,9 @@
   inset: 0;
   width: 480px;
   height: 480px;
-  border-radius: 9999px;
+  border-radius: 50%;
+  clip-path: circle(240px at 240px 240px);
+  overflow: hidden;
   transform-origin: 240px 240px;
   will-change: transform, opacity;
 }
@@ -111,7 +355,8 @@
   pointer-events: none;
 }
 
-.zos-scroll-plane {
+.zos-scroll-plane,
+.zos-content-band-viewport {
   position: absolute;
   inset: 0;
   width: 480px;
@@ -122,7 +367,8 @@
 
 .zos-scroll-plane-track,
 .zos-scroll-item,
-.zos-scroll-outgoing-layer {
+.zos-scroll-outgoing-layer,
+.zos-content-band {
   position: absolute;
   inset: 0;
   width: 480px;
@@ -131,14 +377,49 @@
   will-change: transform, opacity;
 }
 
+.zos-content-band {
+  transform-origin: 240px 240px;
+}
+
 .zos-scroll-plane-track .zos-btn:not(:disabled),
-.zos-scroll-plane-track .zos-wheel {
+.zos-scroll-plane-track .zos-wheel,
+.zos-scroll-plane-track .zos-clickable-text,
+.zos-content-band .zos-btn:not(:disabled),
+.zos-content-band .zos-wheel,
+.zos-content-band .zos-clickable-text,
+.zos-stage-active > .zos-clickable-text {
   pointer-events: auto;
 }
 
+.zos-clickable-text {
+  transition: opacity 120ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 120ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.zos-clickable-text:hover {
+  opacity: 0.88;
+}
+
+.zos-clickable-text:active {
+  transform: scale(0.985);
+}
+
+.zos-clickable-text:focus-visible {
+  outline: 2px solid rgba(251, 191, 36, 0.88);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
 .zos-scroll-outgoing-layer,
-.zos-scroll-outgoing-layer .zos-btn {
+.zos-scroll-outgoing-layer .zos-btn,
+.zos-content-band-outgoing,
+.zos-content-band-outgoing .zos-btn,
+.zos-content-band-outgoing .zos-clickable-text {
   pointer-events: none;
+}
+
+.zos-content-band-outgoing {
+  z-index: 4;
 }
 
 /* Circular bezel rim quadrant feedback linked directly to UP / DN / HM / BK & swipe direction */
@@ -196,11 +477,84 @@
   animation: zos-bezel-rim-flash 210ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+/* Live Interactive Circular Rim Swipe-Follow Crescent & Armed Chevron */
+.zos-swipe-crescent {
+  position: absolute;
+  top: 164px;
+  width: 44px;
+  height: 152px;
+  pointer-events: none;
+  z-index: 19;
+  opacity: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform, opacity;
+  transition: background 120ms linear;
+}
+
+.zos-swipe-crescent-left {
+  left: 0;
+  transform-origin: left center;
+  border-radius: 0 9999px 9999px 0;
+  background: radial-gradient(
+    ellipse 100% 68% at 0% 50%,
+    rgba(56, 189, 248, 0.34) 0%,
+    rgba(56, 189, 248, 0.08) 58%,
+    rgba(56, 189, 248, 0) 100%
+  );
+}
+
+.zos-swipe-crescent-right {
+  right: 0;
+  transform-origin: right center;
+  border-radius: 9999px 0 0 9999px;
+  background: radial-gradient(
+    ellipse 100% 68% at 100% 50%,
+    rgba(56, 189, 248, 0.34) 0%,
+    rgba(56, 189, 248, 0.08) 58%,
+    rgba(56, 189, 248, 0) 100%
+  );
+}
+
+.zos-swipe-crescent-left.zos-swipe-crescent-armed {
+  background: radial-gradient(
+    ellipse 100% 72% at 0% 50%,
+    rgba(245, 158, 11, 0.48) 0%,
+    rgba(245, 158, 11, 0.14) 62%,
+    rgba(245, 158, 11, 0) 100%
+  );
+}
+
+.zos-swipe-crescent-right.zos-swipe-crescent-armed {
+  background: radial-gradient(
+    ellipse 100% 72% at 100% 50%,
+    rgba(245, 158, 11, 0.48) 0%,
+    rgba(245, 158, 11, 0.14) 62%,
+    rgba(245, 158, 11, 0) 100%
+  );
+}
+
+.zos-swipe-crescent-glyph {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  color: rgba(186, 230, 253, 0.92);
+  transform: scale(0.92);
+  transition: transform 110ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 110ms linear;
+}
+
+.zos-swipe-crescent-armed .zos-swipe-crescent-glyph {
+  color: #fbbf24;
+  transform: scale(1.16);
+}
+
 /* 1. Drill-down PUSH & Return POP (radial depth + lateral parallax) */
 @keyframes zos-enter-push-kf {
   from {
-    opacity: 0.18;
-    transform: translate3d(88px, 0, 0) scale(0.93);
+    opacity: 0.14;
+    transform: translate3d(82px, 0, 0) scale(0.945);
   }
   to {
     opacity: 1;
@@ -215,14 +569,14 @@
   }
   to {
     opacity: 0;
-    transform: translate3d(-56px, 0, 0) scale(0.93);
+    transform: translate3d(-52px, 0, 0) scale(0.94);
   }
 }
 
 @keyframes zos-enter-pop-kf {
   from {
-    opacity: 0.25;
-    transform: translate3d(-58px, 0, 0) scale(0.94);
+    opacity: 0.22;
+    transform: translate3d(-54px, 0, 0) scale(0.948);
   }
   to {
     opacity: 1;
@@ -237,7 +591,7 @@
   }
   to {
     opacity: 0;
-    transform: translate3d(92px, 0, 0) scale(0.93);
+    transform: translate3d(86px, 0, 0) scale(0.94);
   }
 }
 
@@ -245,7 +599,7 @@
 @keyframes zos-enter-slide-left-kf {
   from {
     opacity: 0.2;
-    transform: translate3d(104px, 0, 0) scale(0.96);
+    transform: translate3d(96px, 0, 0) scale(0.965);
   }
   to {
     opacity: 1;
@@ -260,14 +614,14 @@
   }
   to {
     opacity: 0;
-    transform: translate3d(-104px, 0, 0) scale(0.96);
+    transform: translate3d(-96px, 0, 0) scale(0.965);
   }
 }
 
 @keyframes zos-enter-slide-right-kf {
   from {
     opacity: 0.2;
-    transform: translate3d(-104px, 0, 0) scale(0.96);
+    transform: translate3d(-96px, 0, 0) scale(0.965);
   }
   to {
     opacity: 1;
@@ -282,7 +636,7 @@
   }
   to {
     opacity: 0;
-    transform: translate3d(104px, 0, 0) scale(0.96);
+    transform: translate3d(96px, 0, 0) scale(0.965);
   }
 }
 
@@ -290,7 +644,7 @@
 @keyframes zos-enter-roll-down-kf {
   from {
     opacity: 0.2;
-    transform: translate3d(0, 74px, 0) scale(0.95);
+    transform: translate3d(0, 70px, 0) scale(0.955);
   }
   to {
     opacity: 1;
@@ -305,14 +659,14 @@
   }
   to {
     opacity: 0;
-    transform: translate3d(0, -74px, 0) scale(0.95);
+    transform: translate3d(0, -70px, 0) scale(0.955);
   }
 }
 
 @keyframes zos-enter-roll-up-kf {
   from {
     opacity: 0.2;
-    transform: translate3d(0, -74px, 0) scale(0.95);
+    transform: translate3d(0, -70px, 0) scale(0.955);
   }
   to {
     opacity: 1;
@@ -327,7 +681,7 @@
   }
   to {
     opacity: 0;
-    transform: translate3d(0, 74px, 0) scale(0.95);
+    transform: translate3d(0, 70px, 0) scale(0.955);
   }
 }
 
@@ -335,7 +689,7 @@
 @keyframes zos-enter-tab-right-kf {
   from {
     opacity: 0.22;
-    transform: translate3d(44px, 0, 0);
+    transform: translate3d(40px, 0, 0);
   }
   to {
     opacity: 1;
@@ -350,14 +704,14 @@
   }
   to {
     opacity: 0;
-    transform: translate3d(-44px, 0, 0);
+    transform: translate3d(-40px, 0, 0);
   }
 }
 
 @keyframes zos-enter-tab-left-kf {
   from {
     opacity: 0.22;
-    transform: translate3d(-44px, 0, 0);
+    transform: translate3d(-40px, 0, 0);
   }
   to {
     opacity: 1;
@@ -372,7 +726,7 @@
   }
   to {
     opacity: 0;
-    transform: translate3d(44px, 0, 0);
+    transform: translate3d(40px, 0, 0);
   }
 }
 
@@ -391,7 +745,7 @@
 @keyframes zos-enter-approve-pass-kf {
   from {
     opacity: 0.25;
-    transform: translate3d(0, 36px, 0) scale(0.96);
+    transform: translate3d(0, 34px, 0) scale(0.965);
   }
   to {
     opacity: 1;
@@ -413,7 +767,7 @@
 @keyframes zos-enter-approve-block-kf {
   from {
     opacity: 0.25;
-    transform: translate3d(36px, 0, 0) scale(0.96);
+    transform: translate3d(34px, 0, 0) scale(0.965);
   }
   to {
     opacity: 1;
@@ -443,7 +797,7 @@
 
 @keyframes zos-silent-sync-in {
   from {
-    opacity: 0.96;
+    opacity: 0.97;
   }
   to {
     opacity: 1;
@@ -456,8 +810,8 @@
   100% {
     transform: translate3d(0, 0, 0);
   }
-  42% {
-    transform: translate3d(0, 9px, 0);
+  38% {
+    transform: translate3d(0, 8.5px, 0);
   }
 }
 
@@ -466,8 +820,8 @@
   100% {
     transform: translate3d(0, 0, 0);
   }
-  42% {
-    transform: translate3d(0, -9px, 0);
+  38% {
+    transform: translate3d(0, -8.5px, 0);
   }
 }
 
@@ -476,8 +830,8 @@
   100% {
     transform: translate3d(0, 0, 0);
   }
-  42% {
-    transform: translate3d(-9px, 0, 0);
+  38% {
+    transform: translate3d(-8.5px, 0, 0);
   }
 }
 
@@ -486,83 +840,83 @@
   100% {
     transform: translate3d(0, 0, 0);
   }
-  42% {
-    transform: translate3d(9px, 0, 0);
+  38% {
+    transform: translate3d(8.5px, 0, 0);
   }
 }
 
 .zos-enter-push {
-  animation: zos-enter-push-kf 195ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: zos-enter-push-kf 200ms var(--apple-spring, var(--apple-ease-fluid)) both;
 }
 .zos-leave-push {
-  animation: zos-leave-push-kf 195ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: zos-leave-push-kf 200ms var(--apple-ease-fluid) both;
 }
 
 .zos-enter-pop {
-  animation: zos-enter-pop-kf 185ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: zos-enter-pop-kf 195ms var(--apple-spring, var(--apple-ease-fluid)) both;
 }
 .zos-leave-pop {
-  animation: zos-leave-pop-kf 185ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: zos-leave-pop-kf 195ms var(--apple-ease-fluid) both;
 }
 
 .zos-enter-slide-left {
-  animation: zos-enter-slide-left-kf 185ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: zos-enter-slide-left-kf 185ms var(--apple-spring, var(--apple-ease-fluid)) both;
 }
 .zos-leave-slide-left {
-  animation: zos-leave-slide-left-kf 185ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: zos-leave-slide-left-kf 185ms var(--apple-ease-fluid) both;
 }
 
 .zos-enter-slide-right {
-  animation: zos-enter-slide-right-kf 185ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: zos-enter-slide-right-kf 185ms var(--apple-spring, var(--apple-ease-fluid)) both;
 }
 .zos-leave-slide-right {
-  animation: zos-leave-slide-right-kf 185ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: zos-leave-slide-right-kf 185ms var(--apple-ease-fluid) both;
 }
 
 .zos-enter-roll-down {
-  animation: zos-enter-roll-down-kf 185ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: zos-enter-roll-down-kf 185ms var(--apple-spring, var(--apple-ease-fluid)) both;
 }
 .zos-leave-roll-down {
-  animation: zos-leave-roll-down-kf 185ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: zos-leave-roll-down-kf 185ms var(--apple-ease-fluid) both;
 }
 
 .zos-enter-roll-up {
-  animation: zos-enter-roll-up-kf 185ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: zos-enter-roll-up-kf 185ms var(--apple-spring, var(--apple-ease-fluid)) both;
 }
 .zos-leave-roll-up {
-  animation: zos-leave-roll-up-kf 185ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: zos-leave-roll-up-kf 185ms var(--apple-ease-fluid) both;
 }
 
 .zos-enter-tab-right {
-  animation: zos-enter-tab-right-kf 165ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: zos-enter-tab-right-kf 175ms var(--apple-spring, var(--apple-ease-fluid)) both;
 }
 .zos-leave-tab-right {
-  animation: zos-leave-tab-right-kf 165ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: zos-leave-tab-right-kf 175ms var(--apple-ease-fluid) both;
 }
 
 .zos-enter-tab-left {
-  animation: zos-enter-tab-left-kf 165ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: zos-enter-tab-left-kf 175ms var(--apple-spring, var(--apple-ease-fluid)) both;
 }
 .zos-leave-tab-left {
-  animation: zos-leave-tab-left-kf 165ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: zos-leave-tab-left-kf 175ms var(--apple-ease-fluid) both;
 }
 
 .zos-enter-approve-pass {
-  animation: zos-enter-approve-pass-kf 195ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: zos-enter-approve-pass-kf 195ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 .zos-leave-approve-pass {
-  animation: zos-leave-approve-pass-kf 195ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: zos-leave-approve-pass-kf 195ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .zos-enter-approve-block {
-  animation: zos-enter-approve-block-kf 195ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: zos-enter-approve-block-kf 195ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 .zos-leave-approve-block {
-  animation: zos-leave-approve-block-kf 195ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: zos-leave-approve-block-kf 195ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .zos-anim-replace {
-  animation: zos-replace-in 125ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: zos-replace-in 130ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .zos-leave-replace {
@@ -570,7 +924,7 @@
 }
 
 .zos-enter-silent {
-  animation: zos-silent-sync-in 110ms linear both;
+  animation: zos-silent-sync-in 105ms linear both;
 }
 
 .zos-bounce-up {
@@ -599,7 +953,7 @@
 
 .zos-bar-fill {
   transform-origin: left center;
-  animation: zos-bar-grow 320ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: zos-bar-grow 300ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .zos-widget {
@@ -608,7 +962,7 @@
   margin: 0;
   padding: 0;
   border: 0;
-  line-height: 1.26;
+  line-height: 1.18;
 }
 
 .zos-btn {
@@ -616,9 +970,25 @@
   outline: none;
   background: transparent;
   font-family: inherit;
-  transition: transform 130ms cubic-bezier(0.16, 1, 0.3, 1),
-    filter 130ms cubic-bezier(0.16, 1, 0.3, 1),
-    opacity 130ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 155ms var(--apple-spring, var(--apple-ease-fluid)),
+    background-color 145ms var(--apple-ease-fluid),
+    color 145ms var(--apple-ease-fluid),
+    filter 130ms var(--apple-ease-fluid),
+    opacity 130ms var(--apple-ease-fluid);
+}
+
+.zos-btn:not(.zos-ring-dot) {
+  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.14),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.34),
+    0 3px 8px rgba(0, 0, 0, 0.28);
+}
+
+.zos-btn:not(.zos-ring-dot):not(:disabled):hover {
+  filter: brightness(1.07);
+}
+
+.zos-btn:not(.zos-ring-dot):not(:disabled):active {
+  transform: scale(0.962);
 }
 
 .zos-btn:focus-visible {
@@ -635,29 +1005,92 @@
 }
 
 .trex-octagon-stage {
-  width: 536px;
-  height: 536px;
-  filter: drop-shadow(0 22px 38px rgba(0, 0, 0, 0.72));
+  width: 612px;
+  height: 612px;
+  transform: perspective(1200px)
+    rotateX(var(--watch-tilt-x, 0deg))
+    rotateY(var(--watch-tilt-y, 0deg));
+  transition: transform 195ms var(--apple-spring, var(--apple-ease-fluid));
+}
+
+.trex-bezel-svg {
+  filter: drop-shadow(0 22px 32px rgba(0, 0, 0, 0.72));
+}
+
+@keyframes watch-target-morph-kf {
+  0% {
+    opacity: 0.88;
+    transform: scale(0.982);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.watch-target-morph {
+  animation: watch-target-morph-kf 190ms var(--apple-spring, var(--apple-ease-fluid)) both;
 }
 
 .trex-stage-viewport {
+  --watch-stage-scale: 0.765;
+  --watch-stage-height: 486px;
+  position: relative;
   width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  height: var(--watch-stage-height);
+  overflow: hidden;
+}
+
+.watch-studio-spotlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 255, 255, 0.032) 0%,
+    rgba(0, 0, 0, 0) 56%
+  );
 }
 
 .trex-stage-assembly {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 644px;
+  height: 612px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   transform-origin: center center;
+  transform: translate3d(-50%, -50%, 0) scale(var(--watch-stage-scale));
+  will-change: transform;
 }
 
-@media (max-width: 639px) {
+@media (min-width: 1024px) and (max-width: 1279px) {
   .trex-stage-viewport {
-    height: 318px;
-    overflow: hidden;
+    --watch-stage-scale: 0.665;
+    --watch-stage-height: 422px;
   }
-  .trex-stage-assembly {
-    transform: scale(0.55);
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .trex-stage-viewport {
+    --watch-stage-scale: 0.76;
+    --watch-stage-height: 482px;
+  }
+}
+
+@media (min-width: 420px) and (max-width: 639px) {
+  .trex-stage-viewport {
+    --watch-stage-scale: 0.575;
+    --watch-stage-height: 365px;
+  }
+}
+
+@media (max-width: 419px) {
+  .trex-stage-viewport {
+    --watch-stage-scale: 0.49;
+    --watch-stage-height: 312px;
   }
 }
 
@@ -676,25 +1109,135 @@
     border-color 120ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+.hw-side-btn:focus-visible {
+  outline: 2px solid rgba(251, 191, 36, 0.95);
+  outline-offset: 2px;
+}
+
+.hw-side-btn-left:hover {
+  transform: translate3d(1px, 0, 0);
+}
+
+.hw-side-btn-right:hover {
+  transform: translate3d(-1px, 0, 0);
+}
+
 .hw-side-btn-left:active {
-  transform: translate3d(3px, 0, 0);
+  transform: translate3d(3.5px, 0, 0);
 }
 
 .hw-side-btn-right:active {
-  transform: translate3d(-3px, 0, 0);
+  transform: translate3d(-3.5px, 0, 0);
 }
 
-@keyframes relay-packet-sweep {
+/* Tactile Apple Fluid Interactive Controls (<= 175ms spring feedback) */
+.ui-press {
+  transition: transform 165ms var(--apple-spring, var(--apple-ease-fluid)),
+    background-color 140ms var(--apple-ease-fluid),
+    color 140ms var(--apple-ease-fluid),
+    border-color 140ms var(--apple-ease-fluid),
+    filter 140ms var(--apple-ease-fluid),
+    opacity 140ms var(--apple-ease-fluid);
+}
+
+.ui-press:active {
+  transform: scale(0.968);
+}
+
+.ui-press:focus-visible {
+  outline: 2px solid rgba(251, 191, 36, 0.9);
+  outline-offset: 2px;
+}
+
+/* Compositor-Only FLIP Segmented Active Pill & Top Nav Underline Bar */
+.ui-seg-active-pill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: 0;
+  pointer-events: none;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.ui-nav-active-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: #fbbf24;
+  pointer-events: none;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+/* Engraved Titanium Bezel Function Marking Illumination on Hardware Button Hover/Press */
+.trex-bezel-mark {
+  opacity: 0.86;
+  transition: fill 135ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 135ms linear;
+}
+
+.trex-bezel-mark.bezel-mark-lit {
+  fill: #fbbf24;
+  opacity: 1;
+}
+
+/* Sequential 4-Hop Topology Node Illumination */
+@keyframes topology-hop-node-kf {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: brightness(1);
+  }
+  42% {
+    transform: translate3d(0, -1px, 0) scale(1.055);
+    filter: brightness(1.38);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: brightness(1);
+  }
+}
+
+.hop-node-item {
+  display: inline-flex;
+  align-items: center;
+  transform-origin: center center;
+  will-change: transform, filter;
+}
+
+.hop-node-pulse {
+  animation: topology-hop-node-kf 220ms cubic-bezier(0.16, 1, 0.3, 1) 1;
+}
+
+/* Directional 4-Hop Topology Packet Sweep (Inbound: PC -> Watch; Outbound: Watch -> PC) */
+@keyframes relay-packet-sweep-inbound {
   0% {
     opacity: 0;
-    transform: translate3d(-65%, 0, 0) scaleX(0.4);
+    transform: translate3d(-65%, 0, 0) scaleX(0.42);
   }
-  35% {
+  32% {
     opacity: 1;
   }
   100% {
     opacity: 0;
-    transform: translate3d(115%, 0, 0) scaleX(0.9);
+    transform: translate3d(115%, 0, 0) scaleX(0.92);
+  }
+}
+
+@keyframes relay-packet-sweep-outbound {
+  0% {
+    opacity: 0;
+    transform: translate3d(115%, 0, 0) scaleX(0.42);
+  }
+  32% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-65%, 0, 0) scaleX(0.92);
   }
 }
 
@@ -709,22 +1252,59 @@
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(56, 189, 248, 0.75) 50%,
-    rgba(245, 158, 11, 0.9) 80%,
+    rgba(56, 189, 248, 0.72) 48%,
+    rgba(245, 158, 11, 0.92) 82%,
     transparent 100%
   );
   opacity: 0;
   pointer-events: none;
+  will-change: transform, opacity;
 }
 
-.relay-hop-active .relay-hop-beam {
-  animation: relay-packet-sweep 520ms cubic-bezier(0.16, 1, 0.3, 1) 1;
+.relay-hop-outbound .relay-hop-beam {
+  background: linear-gradient(
+    270deg,
+    transparent 0%,
+    rgba(245, 158, 11, 0.92) 32%,
+    rgba(52, 211, 153, 0.78) 64%,
+    rgba(56, 189, 248, 0.75) 86%,
+    transparent 100%
+  );
+  animation: relay-packet-sweep-outbound 520ms cubic-bezier(0.16, 1, 0.3, 1) 1;
 }
 
+.relay-hop-active .relay-hop-beam,
+.relay-hop-inbound .relay-hop-beam {
+  animation: relay-packet-sweep-inbound 520ms cubic-bezier(0.16, 1, 0.3, 1) 1;
+}
+
+/* Directional Top-Level Panel & Tab Transitions */
 @keyframes panel-fade-up {
   from {
     opacity: 0;
-    transform: translate3d(0, 5px, 0);
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes panel-slide-forward {
+  from {
+    opacity: 0;
+    transform: translate3d(14px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes panel-slide-backward {
+  from {
+    opacity: 0;
+    transform: translate3d(-14px, 0, 0);
   }
   to {
     opacity: 1;
@@ -733,7 +1313,133 @@
 }
 
 .panel-enter {
-  animation: panel-fade-up 170ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: panel-fade-up 185ms var(--apple-spring, var(--apple-ease-fluid)) both;
+}
+
+.panel-enter-forward {
+  animation: panel-slide-forward 190ms var(--apple-spring, var(--apple-ease-fluid)) both;
+}
+
+.panel-enter-backward {
+  animation: panel-slide-backward 190ms var(--apple-spring, var(--apple-ease-fluid)) both;
+}
+
+/* Targeted Intra-Panel Sub-Surface Choreography (Zero Whole-Page Flicker) */
+@keyframes subpane-drill-in-kf {
+  from {
+    opacity: 0.18;
+    transform: translate3d(16px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes subpane-drill-out-kf {
+  from {
+    opacity: 0.22;
+    transform: translate3d(-14px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes subpane-session-switch-kf {
+  from {
+    opacity: 0.28;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes subpane-step-shift-kf {
+  from {
+    opacity: 0.55;
+    transform: translate3d(0, 3px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes msg-fresh-enter-kf {
+  0% {
+    opacity: 0.18;
+    transform: translate3d(0, -8px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes trace-fresh-enter-kf {
+  0% {
+    opacity: 0.2;
+    transform: translate3d(-8px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes engine-cell-fresh-kf {
+  0% {
+    opacity: 0.65;
+    transform: translate3d(0, 3px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.subpane-drill-in {
+  animation: subpane-drill-in-kf 175ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.subpane-drill-out {
+  animation: subpane-drill-out-kf 165ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.subpane-session-switch {
+  animation: subpane-session-switch-kf 165ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.subpane-step-shift {
+  animation: subpane-step-shift-kf 145ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.subpane-filter-glide {
+  animation: subpane-session-switch-kf 155ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.msg-fresh-enter {
+  animation: msg-fresh-enter-kf 195ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.trace-fresh-enter {
+  animation: trace-fresh-enter-kf 185ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.engine-cell-fresh {
+  animation: engine-cell-fresh-kf 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.code-enter-forward {
+  animation: panel-slide-forward 160ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.code-enter-backward {
+  animation: panel-slide-backward 160ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @keyframes zos-ring-orbit {
@@ -760,37 +1466,63 @@
 @keyframes zos-vibrate {
   0%,
   100% {
-    transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0) rotate(0deg);
   }
-  20% {
-    transform: translate3d(-2.5px, 1px, 0);
+  18% {
+    transform: translate3d(-3.2px, 1.2px, 0) rotate(-0.48deg);
   }
-  40% {
-    transform: translate3d(2.5px, -1px, 0);
+  38% {
+    transform: translate3d(3.2px, -1.2px, 0) rotate(0.48deg);
   }
-  60% {
-    transform: translate3d(-2px, -1.5px, 0);
+  58% {
+    transform: translate3d(-2.6px, -1.6px, 0) rotate(-0.36deg);
   }
-  80% {
-    transform: translate3d(2px, 1.5px, 0);
+  78% {
+    transform: translate3d(2.6px, 1.6px, 0) rotate(0.36deg);
   }
 }
 
 .zos-vibrating {
-  animation: zos-vibrate 110ms linear infinite;
+  animation: zos-vibrate 105ms linear infinite;
 }
 
-/* Zepp OS Linear Motor Crown Detent Micro-Tick & Boundary End-Stop */
+/* Zepp OS Linear Resonant Actuator (LRA) Multi-Pattern Tactile Recoil */
 @keyframes zos-haptic-tick-kf {
   0%,
   100% {
     transform: translate3d(0, 0, 0);
   }
-  35% {
-    transform: translate3d(0, -1.1px, 0);
+  32% {
+    transform: translate3d(0, -1.8px, 0) scale(1.002);
   }
-  70% {
-    transform: translate3d(0, 0.45px, 0);
+  68% {
+    transform: translate3d(0, 0.85px, 0);
+  }
+}
+
+@keyframes zos-haptic-swipe-left-kf {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  30% {
+    transform: translate3d(-2.8px, 0.4px, 0) rotate(-0.38deg);
+  }
+  68% {
+    transform: translate3d(1.2px, 0, 0) rotate(0.15deg);
+  }
+}
+
+@keyframes zos-haptic-swipe-right-kf {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  30% {
+    transform: translate3d(2.8px, 0.4px, 0) rotate(0.38deg);
+  }
+  68% {
+    transform: translate3d(-1.2px, 0, 0) rotate(-0.15deg);
   }
 }
 
@@ -799,23 +1531,343 @@
   100% {
     transform: translate3d(0, 0, 0);
   }
-  25% {
-    transform: translate3d(-1.6px, 0.6px, 0);
+  22% {
+    transform: translate3d(-2.4px, 0.9px, 0);
   }
-  55% {
-    transform: translate3d(1.4px, -0.6px, 0);
+  48% {
+    transform: translate3d(2.1px, -0.9px, 0);
+  }
+  74% {
+    transform: translate3d(-1.1px, 0.4px, 0);
+  }
+}
+
+@keyframes zos-haptic-confirm-kf {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  24% {
+    transform: translate3d(0, -1.6px, 0) scale(1.003);
+  }
+  46% {
+    transform: translate3d(0, 0.5px, 0) scale(0.999);
+  }
+  72% {
+    transform: translate3d(0, -2.5px, 0) scale(1.005);
+  }
+}
+
+@keyframes zos-haptic-reject-kf {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  18% {
+    transform: translate3d(-3.2px, 0, 0) rotate(-0.42deg);
+  }
+  38% {
+    transform: translate3d(3px, 0, 0) rotate(0.38deg);
+  }
+  60% {
+    transform: translate3d(-2.4px, 0, 0) rotate(-0.28deg);
   }
   80% {
-    transform: translate3d(-0.7px, 0, 0);
+    transform: translate3d(1.4px, 0, 0) rotate(0.16deg);
   }
 }
 
 .zos-haptic-tick {
-  animation: zos-haptic-tick-kf 76ms cubic-bezier(0.22, 1, 0.36, 1) 1;
+  animation: zos-haptic-tick-kf 108ms cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+.zos-haptic-swipe-left {
+  animation: zos-haptic-swipe-left-kf 155ms cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+.zos-haptic-swipe-right {
+  animation: zos-haptic-swipe-right-kf 155ms cubic-bezier(0.22, 1, 0.36, 1) 1;
 }
 
 .zos-haptic-boundary {
-  animation: zos-haptic-boundary-kf 118ms cubic-bezier(0.22, 1, 0.36, 1) 1;
+  animation: zos-haptic-boundary-kf 168ms cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+.zos-haptic-confirm {
+  animation: zos-haptic-confirm-kf 225ms cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+.zos-haptic-reject {
+  animation: zos-haptic-reject-kf 250ms cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+/* Concentric Circular Bezel Haptic Shockwave Rings (100% GPU Composited scale + opacity) */
+.watch-haptic-halo {
+  position: absolute;
+  inset: 16px;
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.watch-haptic-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 2px solid rgba(245, 158, 11, 0.78);
+  opacity: 0;
+  transform: scale(0.95);
+  will-change: transform, opacity;
+}
+
+@keyframes watch-halo-single-kf {
+  0% {
+    opacity: 0.78;
+    transform: scale(0.955);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.045);
+  }
+}
+
+@keyframes watch-halo-double-kf {
+  0% {
+    opacity: 0.88;
+    transform: scale(0.955);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.068);
+  }
+}
+
+@keyframes watch-halo-alert-kf {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.955);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.082);
+  }
+}
+
+.halo-pulse-tick .watch-haptic-ring-1 {
+  border-color: rgba(251, 191, 36, 0.76);
+  animation: watch-halo-single-kf 140ms cubic-bezier(0.16, 1, 0.3, 1) 1;
+}
+.halo-pulse-tick .watch-haptic-ring-2 {
+  border-color: rgba(253, 224, 71, 0.45);
+  animation: watch-halo-single-kf 145ms cubic-bezier(0.16, 1, 0.3, 1) 36ms 1;
+}
+
+.halo-pulse-swipe .watch-haptic-ring-1 {
+  border-color: rgba(56, 189, 248, 0.86);
+  animation: watch-halo-double-kf 180ms cubic-bezier(0.16, 1, 0.3, 1) 1;
+}
+.halo-pulse-swipe .watch-haptic-ring-2 {
+  border-color: rgba(125, 211, 252, 0.62);
+  animation: watch-halo-double-kf 185ms cubic-bezier(0.16, 1, 0.3, 1) 48ms 1;
+}
+
+.halo-pulse-boundary .watch-haptic-ring-1 {
+  border-color: rgba(56, 189, 248, 0.85);
+  animation: watch-halo-double-kf 170ms cubic-bezier(0.16, 1, 0.3, 1) 1;
+}
+.halo-pulse-boundary .watch-haptic-ring-2 {
+  border-color: rgba(125, 211, 252, 0.65);
+  animation: watch-halo-double-kf 170ms cubic-bezier(0.16, 1, 0.3, 1) 45ms 1;
+}
+
+.halo-pulse-confirm .watch-haptic-ring-1 {
+  border-color: rgba(52, 211, 153, 0.88);
+  animation: watch-halo-double-kf 220ms cubic-bezier(0.16, 1, 0.3, 1) 1;
+}
+.halo-pulse-confirm .watch-haptic-ring-2 {
+  border-color: rgba(110, 231, 183, 0.68);
+  animation: watch-halo-double-kf 220ms cubic-bezier(0.16, 1, 0.3, 1) 55ms 1;
+}
+
+.halo-pulse-reject .watch-haptic-ring-1 {
+  border-color: rgba(251, 113, 133, 0.9);
+  animation: watch-halo-double-kf 235ms cubic-bezier(0.16, 1, 0.3, 1) 1;
+}
+.halo-pulse-reject .watch-haptic-ring-2 {
+  border-color: rgba(244, 63, 94, 0.72);
+  animation: watch-halo-double-kf 235ms cubic-bezier(0.16, 1, 0.3, 1) 60ms 1;
+}
+
+.halo-pulse-alert .watch-haptic-ring-1 {
+  border-color: rgba(245, 158, 11, 0.92);
+  animation: watch-halo-alert-kf 440ms cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+.halo-pulse-alert .watch-haptic-ring-2 {
+  border-color: rgba(248, 113, 113, 0.76);
+  animation: watch-halo-alert-kf 440ms cubic-bezier(0.16, 1, 0.3, 1) 210ms infinite;
+}
+
+/* 7-Bar Linear Resonant Actuator (LRA) Composited Waveform Meter */
+.haptic-wave {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.5px;
+  height: 15px;
+}
+
+.haptic-wave-bar {
+  width: 2.5px;
+  height: 14px;
+  border-radius: 9999px;
+  background-color: #64748b;
+  transform: scaleY(0.24);
+  transform-origin: center center;
+  will-change: transform, background-color;
+  transition: transform 130ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 130ms linear;
+}
+
+.haptic-wave-idle .haptic-wave-bar:nth-child(4) {
+  transform: scaleY(0.32);
+}
+
+@keyframes haptic-lra-burst-kf {
+  0% {
+    transform: scaleY(0.26);
+  }
+  38% {
+    transform: scaleY(1);
+  }
+  68% {
+    transform: scaleY(0.42);
+  }
+  100% {
+    transform: scaleY(0.84);
+  }
+}
+
+.haptic-wave-tick .haptic-wave-bar,
+.haptic-wave-swipe .haptic-wave-bar,
+.haptic-wave-boundary .haptic-wave-bar,
+.haptic-wave-confirm .haptic-wave-bar,
+.haptic-wave-reject .haptic-wave-bar {
+  animation: haptic-lra-burst-kf 135ms cubic-bezier(0.22, 1, 0.36, 1) 2;
+}
+
+.haptic-wave .haptic-wave-bar:nth-child(1) {
+  animation-delay: 0ms;
+}
+.haptic-wave .haptic-wave-bar:nth-child(2) {
+  animation-delay: 18ms;
+}
+.haptic-wave .haptic-wave-bar:nth-child(3) {
+  animation-delay: 34ms;
+}
+.haptic-wave .haptic-wave-bar:nth-child(4) {
+  animation-delay: 10ms;
+}
+.haptic-wave .haptic-wave-bar:nth-child(5) {
+  animation-delay: 26ms;
+}
+.haptic-wave .haptic-wave-bar:nth-child(6) {
+  animation-delay: 42ms;
+}
+.haptic-wave .haptic-wave-bar:nth-child(7) {
+  animation-delay: 16ms;
+}
+
+.haptic-wave-tick .haptic-wave-bar {
+  background-color: #fbbf24;
+}
+.haptic-wave-tick .haptic-wave-bar:nth-child(2),
+.haptic-wave-tick .haptic-wave-bar:nth-child(6) {
+  transform: scaleY(0.46);
+}
+.haptic-wave-tick .haptic-wave-bar:nth-child(3),
+.haptic-wave-tick .haptic-wave-bar:nth-child(5) {
+  transform: scaleY(0.76);
+}
+.haptic-wave-tick .haptic-wave-bar:nth-child(4) {
+  transform: scaleY(1);
+}
+
+.haptic-wave-swipe .haptic-wave-bar {
+  background-color: #38bdf8;
+}
+.haptic-wave-swipe .haptic-wave-bar:nth-child(1),
+.haptic-wave-swipe .haptic-wave-bar:nth-child(7) {
+  transform: scaleY(0.34);
+}
+.haptic-wave-swipe .haptic-wave-bar:nth-child(2),
+.haptic-wave-swipe .haptic-wave-bar:nth-child(6) {
+  transform: scaleY(0.6);
+}
+.haptic-wave-swipe .haptic-wave-bar:nth-child(3),
+.haptic-wave-swipe .haptic-wave-bar:nth-child(5) {
+  transform: scaleY(0.86);
+}
+.haptic-wave-swipe .haptic-wave-bar:nth-child(4) {
+  transform: scaleY(1);
+}
+
+.haptic-wave-boundary .haptic-wave-bar {
+  background-color: #7dd3fc;
+}
+.haptic-wave-boundary .haptic-wave-bar:nth-child(2),
+.haptic-wave-boundary .haptic-wave-bar:nth-child(5) {
+  transform: scaleY(0.92);
+}
+.haptic-wave-boundary .haptic-wave-bar:nth-child(3),
+.haptic-wave-boundary .haptic-wave-bar:nth-child(6) {
+  transform: scaleY(0.42);
+}
+
+.haptic-wave-confirm .haptic-wave-bar {
+  background-color: #34d399;
+}
+.haptic-wave-confirm .haptic-wave-bar:nth-child(2) {
+  transform: scaleY(0.68);
+}
+.haptic-wave-confirm .haptic-wave-bar:nth-child(4) {
+  transform: scaleY(0.84);
+}
+.haptic-wave-confirm .haptic-wave-bar:nth-child(5) {
+  transform: scaleY(1);
+}
+.haptic-wave-confirm .haptic-wave-bar:nth-child(6) {
+  transform: scaleY(0.56);
+}
+
+.haptic-wave-reject .haptic-wave-bar {
+  background-color: #fb7185;
+}
+.haptic-wave-reject .haptic-wave-bar:nth-child(1),
+.haptic-wave-reject .haptic-wave-bar:nth-child(3),
+.haptic-wave-reject .haptic-wave-bar:nth-child(5) {
+  transform: scaleY(0.96);
+}
+.haptic-wave-reject .haptic-wave-bar:nth-child(2),
+.haptic-wave-reject .haptic-wave-bar:nth-child(4),
+.haptic-wave-reject .haptic-wave-bar:nth-child(6) {
+  transform: scaleY(0.36);
+}
+
+@keyframes haptic-bar-oscillate {
+  0%,
+  100% {
+    transform: scaleY(0.36);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.haptic-wave-alert .haptic-wave-bar {
+  background-color: #f59e0b;
+  animation: haptic-bar-oscillate 180ms ease-in-out infinite;
+}
+.haptic-wave-alert .haptic-wave-bar:nth-child(even) {
+  animation-delay: 85ms;
 }
 
 /* 12-o'clock 9-dot crown indicator arc interactive affordance & expanded touch hitbox */
@@ -886,16 +1938,59 @@
   .zos-bar-fill,
   .zos-ring-spin,
   .ui-ring-spinner,
+  .watch-target-morph,
   .panel-enter,
+  .panel-enter-forward,
+  .panel-enter-backward,
+  .subpane-drill-in,
+  .subpane-drill-out,
+  .subpane-session-switch,
+  .subpane-step-shift,
+  .subpane-filter-glide,
+  .msg-fresh-enter,
+  .trace-fresh-enter,
+  .engine-cell-fresh,
+  .code-enter-forward,
+  .code-enter-backward,
   .zos-vibrating,
   .zos-haptic-tick,
+  .zos-haptic-swipe-left,
+  .zos-haptic-swipe-right,
   .zos-haptic-boundary,
-  .relay-hop-active .relay-hop-beam {
+  .zos-haptic-confirm,
+  .zos-haptic-reject,
+  .halo-pulse-tick .watch-haptic-ring-1,
+  .halo-pulse-tick .watch-haptic-ring-2,
+  .halo-pulse-swipe .watch-haptic-ring-1,
+  .halo-pulse-swipe .watch-haptic-ring-2,
+  .halo-pulse-boundary .watch-haptic-ring-1,
+  .halo-pulse-boundary .watch-haptic-ring-2,
+  .halo-pulse-confirm .watch-haptic-ring-1,
+  .halo-pulse-confirm .watch-haptic-ring-2,
+  .halo-pulse-reject .watch-haptic-ring-1,
+  .halo-pulse-reject .watch-haptic-ring-2,
+  .halo-pulse-alert .watch-haptic-ring-1,
+  .halo-pulse-alert .watch-haptic-ring-2,
+  .haptic-wave .haptic-wave-bar,
+  .haptic-wave-alert .haptic-wave-bar,
+  .relay-hop-active .relay-hop-beam,
+  .relay-hop-inbound .relay-hop-beam,
+  .relay-hop-outbound .relay-hop-beam,
+  .hop-node-pulse {
     animation: none;
   }
   .zos-btn,
   .zos-btn.zos-ring-dot,
-  .hw-side-btn {
+  .zos-rim-progress-overlay,
+  .zos-swipe-crescent,
+  .zos-swipe-crescent-glyph,
+  .haptic-wave-bar,
+  .hw-side-btn,
+  .trex-bezel-mark,
+  .ui-press,
+  .apple-cell-interactive,
+  .apple-input,
+  .trex-octagon-stage {
     transition: none;
   }
 }

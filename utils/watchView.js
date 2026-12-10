@@ -52,10 +52,32 @@ export function watchText(x, y, w, h, size, color, text, onClick) {
 }
 
 export function watchButton(x, y, w, h, text, onClick, kind) {
-  return dynamic(pressBtn({
+  var initialKind = kind || 'neutral'
+  var handle = pressBtn({
     x: x, y: y, w: w, h: h, text: text,
-    radius: 17, textSize: 24, kind: kind || 'neutral', onClick: onClick
-  }), text)
+    radius: 17, textSize: 24, kind: initialKind, onClick: onClick
+  })
+  var ctrl = dynamic(handle, text)
+  var activeState = initialKind === 'accent'
+  ctrl.active = function(nextActive) {
+    var flag = !!nextActive
+    if (activeState === flag) return
+    activeState = flag
+    var th = theme()
+    var isLight = th.bg > 0x777777
+    var pillFg = isLight ? 0xffffff : 0x000000
+    handle.setProperty(prop.MORE, {
+      x: px(x),
+      y: px(y),
+      w: px(w),
+      h: px(h),
+      radius: px(17),
+      normal_color: flag ? th.accent : th.keyboardKey,
+      press_color: flag ? th.accentPress : th.surfaceAlt,
+      color: flag ? pillFg : th.text
+    })
+  }
+  return ctrl
 }
 
 export function linkLabel(state) {

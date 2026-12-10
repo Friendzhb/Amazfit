@@ -1,7 +1,7 @@
 import {
   back,
-  getRouteRenderCount,
   getRouteStack,
+  getScreenActivityCount,
   recordRecentInputMotion,
   registerResetInteractionHook,
 } from './router';
@@ -82,11 +82,11 @@ export function dispatchCrown(degree: number): void {
   emitBezelFeedback(degree > 0 ? 'down' : 'up');
   recordRecentInputMotion(degree > 0 ? 'roll-down' : 'roll-up');
 
-  const beforeRender = getRouteRenderCount();
+  const beforeActivity = getScreenActivityCount();
   if (crownCb) {
     crownCb(KEY_HOME, degree);
   }
-  if (getRouteRenderCount() === beforeRender && currentRouteAllowsEdgeBounce()) {
+  if (getScreenActivityCount() === beforeActivity && currentRouteAllowsEdgeBounce()) {
     edgeBounceHook?.(bounceDir);
   }
 }
@@ -104,7 +104,7 @@ export function dispatchHardwareKey(key: number): void {
     emitBezelFeedback('home');
   }
 
-  const beforeRender = getRouteRenderCount();
+  const beforeActivity = getScreenActivityCount();
   let intercepted = false;
   if (keyCb) {
     intercepted = keyCb(key, 1) === true;
@@ -115,7 +115,7 @@ export function dispatchHardwareKey(key: number): void {
   }
   if (
     (key === KEY_UP || key === KEY_DOWN) &&
-    getRouteRenderCount() === beforeRender &&
+    getScreenActivityCount() === beforeActivity &&
     currentRouteAllowsEdgeBounce()
   ) {
     edgeBounceHook?.(key === KEY_UP ? 'up' : 'down');
@@ -137,11 +137,11 @@ export function dispatchTouchGesture(gesture: number): boolean {
     recordRecentInputMotion('roll-up');
   }
 
-  const beforeRender = getRouteRenderCount();
+  const beforeActivity = getScreenActivityCount();
   if (gestureCb) {
     const handled = gestureCb(gesture);
     if (handled === true) {
-      if (getRouteRenderCount() === beforeRender && currentRouteAllowsEdgeBounce()) {
+      if (getScreenActivityCount() === beforeActivity && currentRouteAllowsEdgeBounce()) {
         const bounceDir: EdgeBounceDir =
           gesture === GESTURE_LEFT
             ? 'left'

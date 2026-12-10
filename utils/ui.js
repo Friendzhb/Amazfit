@@ -11,7 +11,9 @@ import {
   KEY_UP,
   KEY_HOME,
   GESTURE_UP,
-  GESTURE_DOWN
+  GESTURE_DOWN,
+  GESTURE_LEFT,
+  GESTURE_RIGHT
 } from '@zos/interaction'
 import { THEMES } from './constants'
 import { storage } from './storage'
@@ -316,7 +318,8 @@ export function radialPageArc(opts) {
       start_angle: angles.thumbStart,
       end_angle: angles.thumbEnd,
       line_width: px(lw + 1),
-      color: activeCol
+      color: activeCol,
+      __radialThumb: true
     })
   } else {
     var dots = Math.min(7, Math.max(3, total))
@@ -524,7 +527,7 @@ export function progressBar(opts) {
 export function pressBtn(opts) {
   var isLight = (storage.getTheme() || 'dark') === 'light'
   var th = THEMES[isLight ? 'light' : 'dark']
-  var pillFg = isLight ? 0xffffff : 0x080b11
+  var pillFg = isLight ? 0xffffff : 0x000000
   var o = opts || {}
   var kind = o.kind || 'neutral'
   var normal, press, color, textSize
@@ -591,6 +594,8 @@ export function pressBtn(opts) {
   if (o.long) params.longpress_func = o.long
   if (o.release) params.release_func = o.release
   if (o.ariaLabel) params.__ariaLabel = o.ariaLabel
+  if (o.tabGroup) params.__tabGroup = String(o.tabGroup)
+  if (o.tabActive) params.__tabActive = true
   return uiWidget(widget.BUTTON, params)
 }
 
@@ -677,8 +682,10 @@ export function onNavCrownOrKey(opts) {
   var o = opts || {}
   var onUp = o.onUp || function() {}
   var onDown = o.onDown || function() {}
+  var onLeft = typeof o.onLeft === 'function' ? o.onLeft : null
+  var onRight = typeof o.onRight === 'function' ? o.onRight : null
   var throttleMs = o.throttleMs != null ? o.throttleMs : 105
-  var enableGesture = o.enableGesture === true
+  var enableGesture = o.enableGesture === true || Boolean(onLeft || onRight)
   var lastTs = 0
 
   try {
@@ -708,7 +715,7 @@ export function onNavCrownOrKey(opts) {
     try {
       onGesture({
         callback: function(e) {
-          if (e === GESTURE_UP || e === GESTURE_DOWN) {
+          if (o.enableGesture === true && (e === GESTURE_UP || e === GESTURE_DOWN)) {
             var now = Date.now()
             if (now - lastTs >= throttleMs) {
               lastTs = now
@@ -716,6 +723,12 @@ export function onNavCrownOrKey(opts) {
               else onUp()
             }
             return true
+          }
+          if (e === GESTURE_LEFT && onLeft) {
+            return onLeft() !== false
+          }
+          if (e === GESTURE_RIGHT && onRight) {
+            return onRight() !== false
           }
           return false
         }

@@ -57,11 +57,13 @@ let postBuildHook: (() => void) | null = null;
 const routeListeners = new Set<RouteListener>();
 
 let routeRenderCount = 0;
+let inPlaceMutationCount = 0;
+let defaultRootUrl = 'page/home';
 let recentInputMotion: { kind: ZosMotionKind; at: number } | null = null;
 let pendingBackMotion: ZosMotionKind | null = null;
 
 export function normalizeRouteUrl(rawUrl: string): string {
-  return String(rawUrl || 'page/home')
+  return String(rawUrl || defaultRootUrl)
     .trim()
     .replace(/^\/+/, '')
     .replace(/\.js$/, '');
@@ -87,6 +89,11 @@ export function recordRecentInputMotion(kind: ZosMotionKind): void {
   recentInputMotion = { kind, at: Date.now() };
 }
 
+export function peekRecentInputMotion(maxAgeMs = 180): ZosMotionKind | null {
+  if (!recentInputMotion) return null;
+  return Date.now() - recentInputMotion.at <= maxAgeMs ? recentInputMotion.kind : null;
+}
+
 export function consumeRecentInputMotion(maxAgeMs = 160): ZosMotionKind | null {
   if (!recentInputMotion) return null;
   const age = Date.now() - recentInputMotion.at;
@@ -101,6 +108,14 @@ export function setNextBackMotion(kind: ZosMotionKind): void {
 
 export function getRouteRenderCount(): number {
   return routeRenderCount;
+}
+
+export function notifyInPlaceScreenMutation(): void {
+  inPlaceMutationCount += 1;
+}
+
+export function getScreenActivityCount(): number {
+  return routeRenderCount + inPlaceMutationCount;
 }
 
 export function setCapturingPageUrl(url: string | null): void {
@@ -181,10 +196,11 @@ function mountTopPage(): void {
   notifyRouteListeners();
 }
 
-export function launchDefaultPage(url = 'page/home', params?: string): void {
+export function launchDefaultPage(url = defaultRootUrl, params?: string): void {
   recentInputMotion = null;
   pendingBackMotion = null;
   const targetUrl = normalizeRouteUrl(url);
+  defaultRootUrl = targetUrl;
   const hasExisting = historyStack.length > 0;
   const currentTop = historyStack[historyStack.length - 1];
   const kind: ZosMotionKind =
@@ -253,8 +269,8 @@ export function back(opts?: { motion?: ZosMotionKind }): void {
     return;
   }
   const current = historyStack[0];
-  if (current && current.url !== 'page/home') {
-    replace({ url: 'page/home', motion: customMotion || 'pop' });
+  if (current && current.url !== defaultRootUrl) {
+    replace({ url: defaultRootUrl, motion: customMotion || 'pop' });
   }
 }
 
@@ -273,6 +289,8 @@ export function resetRouterForTests(): void {
   transitionHintHook?.('none');
   destroyActivePage();
   historyStack = [];
+  defaultRootUrl = 'page/home';
+  inPlaceMutationCount = 0;
   recentInputMotion = null;
   pendingBackMotion = null;
   pageRegistry.clear();

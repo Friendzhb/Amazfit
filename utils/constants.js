@@ -1,28 +1,28 @@
 // 配色系统 —— 环间智控 (RingPilot) T-Rex 3 战术暗色/浅色主题
-// 深色 AMOLED：纯正深空底色 + 高对比石板灰蓝面板 + 战术琥珀主色 + Codex翠绿 / Claude暖橙 / Antigravity天青 三引擎色标
+// 深色 AMOLED：像素级纯黑熄屏底色 (0x000000) + 曜石暗灰悬浮面板 + 战术琥珀主色 + Codex翠绿 / Claude暖橙 / Antigravity天青 三引擎色标
 export const THEMES = {
   dark: {
-    bg: 0x080b11,
-    surface: 0x151c27,
-    surfaceAlt: 0x202a38,
-    trackBg: 0x101620,
-    hairline: 0x1b2433,
-    text: 0xf8fafc,
-    textNarration: 0xdce5f2,
-    textSecondary: 0x8b9bb0,
+    bg: 0x000000,
+    surface: 0x141518,
+    surfaceAlt: 0x1e2026,
+    trackBg: 0x0e0f12,
+    hairline: 0x23252c,
+    text: 0xfafafa,
+    textNarration: 0xe4e4e7,
+    textSecondary: 0xa1a1aa,
     accent: 0xf59e0b,
     accentPress: 0xd97706,
     codex: 0x34d399,       // Codex 引擎标识色（翠绿）
     claude: 0xfb923c,      // Claude 引擎标识色（暖珊瑚橙）
     antigravity: 0x38bdf8, // Antigravity 引擎标识色（天青）
     approval: 0xf87171,    // 待审批高优警示红
-    keyboardKey: 0x1e2736,
-    keyboardKeyText: 0xe8eff7,
+    keyboardKey: 0x1a1c21,
+    keyboardKeyText: 0xf4f4f5,
     pin: 0xf59e0b,
     important: 0xf87171,
     success: 0x34d399,
-    border: 0x2a3648,
-    cardBg: 0x151c27,
+    border: 0x2c2f38,
+    cardBg: 0x141518,
     scrim: 0x000000
   },
   light: {

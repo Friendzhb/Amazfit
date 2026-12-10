@@ -17,11 +17,11 @@ export var monitorDirectoryPage = {
     var state
     var page = this.listPage || 0
     var title = root ? '项目目录' : selection.history ? '最近记录' : shortDirectory(selection.project, 20)
-    watchText(107, 39, 266, 40, 29, colors.text, title)
-    var summary = watchText(62, 82, 356, 32, 23, colors.textSecondary, '')
+    watchText(112, 42, 256, 38, 29, colors.text, title)
+    var summary = watchText(76, 82, 328, 32, 23, colors.textSecondary, '')
     function open(params) {
       self.listPage = page
-      push({ url: 'page/monitor-project', params: JSON.stringify(params), anim: false })
+      push({ url: 'page/monitor-project', params: JSON.stringify(params), anim: true })
     }
     function choose(index) {
       var item = entries[page * ROWS.length + index]
@@ -29,7 +29,7 @@ export var monitorDirectoryPage = {
       if (root) open({ project: item.path })
       else {
         self.listPage = page
-        push({ url: 'page/session', params: JSON.stringify({ id: item.id }), anim: false })
+        push({ url: 'page/session', params: JSON.stringify({ id: item.id }), anim: true })
       }
     }
     var rows = []
@@ -41,12 +41,13 @@ export var monitorDirectoryPage = {
     var history
     if (root) {
       history = watchButton(117, 395, 116, 43, '最近记录', function() { open({ history: true }) })
-      watchButton(247, 395, 116, 43, '设置', function() { push({ url: 'page/monitor-settings', anim: false }) })
+      watchButton(247, 395, 116, 43, '设置', function() { push({ url: 'page/monitor-settings', anim: true }) })
     } else watchButton(162, 393, 156, 45, '返回', function() { back() })
 
     function move(by) {
       var target = Math.max(0, Math.min(Math.ceil(entries.length / ROWS.length) - 1, page + by))
-      if (target !== page) { page = self.listPage = target; draw() }
+      if (target !== page) { page = self.listPage = target; draw(); return true }
+      return false
     }
     function draw() {
       var count = entries.length
@@ -102,7 +103,9 @@ export var monitorDirectoryPage = {
       draw()
     })
     this.clearNavigation = onNavCrownOrKey({ enableGesture: true,
-      onUp: function() { move(-1) }, onDown: function() { move(1) } })
+      onUp: function() { move(-1) }, onDown: function() { move(1) },
+      onLeft: function() { move(1); return true },
+      onRight: function() { return move(-1) || root } })
   },
 
   onDestroy() {

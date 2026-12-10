@@ -2,12 +2,20 @@ import { restoreAlarmsOnBoot } from './alarm';
 import {
   getZeppApp,
   launchDefaultPage,
+  push as zosPush,
   registerZeppApp,
   registerZeppPage,
   setCapturingPageUrl,
   type ZeppAppConfig,
   type ZeppPageConfig,
 } from './router';
+import { emitSimulatorHaptic } from './sensor';
+import {
+  createStudioWatchMonitor,
+  type StudioWatchMonitor,
+} from '../workbench/watchMonitorBridge';
+import { keepAwake } from '../../utils/display.js';
+import { bridge } from '../../utils/bridge.js';
 
 declare global {
   function App(config: ZeppAppConfig): void;
@@ -17,6 +25,7 @@ declare global {
 
 let globalsInstalled = false;
 let modulesLoaded = false;
+let studioMonitorInstance: StudioWatchMonitor | null = null;
 
 export function installZeppGlobals(): void {
   if (globalsInstalled) return;
@@ -32,8 +41,10 @@ export function installZeppGlobals(): void {
 }
 
 const PAGE_LOADERS: Array<[string, () => Promise<unknown>]> = [
-  ['page/home', () => import('../../page/home.js')],
-  ['page/session', () => import('./demoSession.js')],
+  ['page/monitor-home', () => import('../../page/monitor-home.js')],
+  ['page/monitor-project', () => import('../../page/monitor-project.js')],
+  ['page/session', () => import('../../page/session.js')],
+  ['page/monitor-settings', () => import('../../page/monitor-settings.js')],
   ['page/approval', () => import('../../page/approval.js')],
   ['page/prompt', () => import('../../page/prompt.js')],
   ['page/macros', () => import('../../page/macros.js')],
@@ -42,13 +53,49 @@ const PAGE_LOADERS: Array<[string, () => Promise<unknown>]> = [
   ['page/settings', () => import('../../page/settings.js')],
   ['page/stats', () => import('../../page/stats.js')],
   ['page/about', () => import('../../page/about.js')],
+  ['page/home', () => import('../../page/home.js')],
 ];
 
 export async function bootZeppApplication(): Promise<void> {
   installZeppGlobals();
 
+  if (!studioMonitorInstance) {
+    studioMonitorInstance = createStudioWatchMonitor();
+  }
+
   if (!modulesLoaded) {
-    await import('./demoApp.js');
+    registerZeppApp({
+      globalData: {
+        theme: 'dark',
+        monitor: studioMonitorInstance,
+        createMonitor: () => studioMonitorInstance,
+      },
+      onCreate() {
+        keepAwake();
+        bridge.initBle((evt: { type?: string; session?: { id?: string } } | null) => {
+          if (!evt) return;
+          if (evt.type === 'PUSH_APPROVAL' && evt.session?.id) {
+            const targetId = evt.session.id;
+            setTimeout(() => {
+              zosPush({
+                url: 'page/approval',
+                params: JSON.stringify({ id: targetId }),
+                anim: true,
+              });
+            }, 0);
+          } else if (evt.type === 'PUSH_NARRATION') {
+            const gw = bridge.getGateway() as { autoVibrate?: boolean } | null;
+            if (!gw || gw.autoVibrate !== false) {
+              emitSimulatorHaptic({ kind: 'tick', durationMs: 22 });
+            }
+          }
+        });
+      },
+      onDestroy() {
+        studioMonitorInstance?.close();
+      },
+    });
+
     for (const [route, loader] of PAGE_LOADERS) {
       setCapturingPageUrl(route);
       await loader();
@@ -59,5 +106,5 @@ export async function bootZeppApplication(): Promise<void> {
 
   restoreAlarmsOnBoot();
   getZeppApp()?.onCreate?.(undefined);
-  launchDefaultPage('page/home');
+  launchDefaultPage('page/monitor-home');
 }

@@ -1,13 +1,21 @@
 export const VIBRATOR_SCENE_SHORT_LIGHT = 1;
 export const VIBRATOR_SCENE_DURATION = 2;
 
-export type HapticEventKind = 'idle' | 'tick' | 'boundary' | 'alert';
+export type HapticEventKind =
+  | 'idle'
+  | 'tick'
+  | 'swipe'
+  | 'boundary'
+  | 'confirm'
+  | 'reject'
+  | 'alert';
 
 export interface HapticEventPayload {
   kind: HapticEventKind;
   dotIndex?: number;
   totalDots?: number;
   edge?: 'top' | 'bottom' | 'left' | 'right' | string;
+  direction?: 'left' | 'right' | 'up' | 'down';
   durationMs?: number;
   seq: number;
 }
@@ -49,11 +57,12 @@ export function onHapticEvent(cb: HapticEventListener): () => void {
   return () => hapticListeners.delete(cb);
 }
 
-export function emitSimulatorCrownDetent(opts: {
-  kind: 'tick' | 'boundary';
+export function emitSimulatorHaptic(opts: {
+  kind: Exclude<HapticEventKind, 'idle' | 'alert'>;
   dotIndex?: number;
   totalDots?: number;
   edge?: string;
+  direction?: 'left' | 'right' | 'up' | 'down';
   durationMs?: number;
 }): void {
   if (vibrating) return;
@@ -68,27 +77,61 @@ export function emitSimulatorCrownDetent(opts: {
     clearTimeout(pulseResetTimer);
     pulseResetTimer = null;
   }
-  const dur = opts.durationMs ?? (opts.kind === 'boundary' ? 32 : 18);
+  const defaultDur =
+    opts.kind === 'boundary'
+      ? 32
+      : opts.kind === 'swipe'
+        ? 24
+        : opts.kind === 'confirm'
+          ? 46
+          : opts.kind === 'reject'
+            ? 58
+            : 18;
+  const dur = opts.durationMs ?? defaultDur;
+
   emitHapticEvent({
     kind: opts.kind,
     dotIndex: opts.dotIndex,
     totalDots: opts.totalDots,
     edge: opts.edge,
+    direction: opts.direction,
     durationMs: dur,
   });
+
   if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
     try {
-      navigator.vibrate(opts.kind === 'boundary' ? [14, 18, 16] : dur);
+      const pattern =
+        opts.kind === 'boundary'
+          ? [14, 18, 16]
+          : opts.kind === 'swipe'
+            ? [12, 10, 16]
+            : opts.kind === 'confirm'
+              ? [18, 22, 26]
+              : opts.kind === 'reject'
+                ? [22, 18, 22, 18, 24]
+                : dur;
+      navigator.vibrate(pattern);
     } catch {
       // Ignore restricted browser vibration calls
     }
   }
+
   pulseResetTimer = setTimeout(() => {
     pulseResetTimer = null;
     if (!vibrating) {
       emitHapticEvent({ kind: 'idle' });
     }
-  }, 420);
+  }, 540);
+}
+
+export function emitSimulatorCrownDetent(opts: {
+  kind: 'tick' | 'boundary';
+  dotIndex?: number;
+  totalDots?: number;
+  edge?: string;
+  durationMs?: number;
+}): void {
+  emitSimulatorHaptic(opts);
 }
 
 export class Vibrator {

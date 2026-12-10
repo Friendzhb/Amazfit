@@ -93,35 +93,35 @@ Page({
 
     if (pending.length === 0) {
       createWidget(widget.TEXT, {
-        x: px(100),
-        y: px(182),
-        w: px(280),
-        h: px(34),
-        text_size: px(20),
+        x: px(76),
+        y: px(176),
+        w: px(328),
+        h: px(38),
+        text_size: px(25),
         color: th.codex,
         align_h: align.CENTER_H,
         align_v: align.CENTER_V,
         text: '全部审批已处理完毕'
       })
       createWidget(widget.TEXT, {
-        x: px(90),
-        y: px(224),
-        w: px(300),
-        h: px(26),
-        text_size: px(13),
+        x: px(68),
+        y: px(222),
+        w: px(344),
+        h: px(30),
+        text_size: px(19),
         color: th.textSecondary,
         align_h: align.CENTER_H,
         align_v: align.CENTER_V,
-        text: 'Codex · Claude · Antigravity 均正常运行'
+        text: 'Codex · Claude · Antigravity 均正常'
       })
       pressBtn({
-        x: 164,
-        y: 374,
-        w: 152,
-        h: 40,
-        radius: 20,
-        text: '返回主控台',
-        textSize: 15,
+        x: 152,
+        y: 382,
+        w: 176,
+        h: 45,
+        radius: 18,
+        text: '返回目录',
+        textSize: 22,
         kind: 'accent',
         onClick: function() { back() }
       })
@@ -161,13 +161,13 @@ Page({
     beginScrollZone({ top: 34, bottom: 262 })
     setScrollItemKey(item.id)
 
-    // 顶部风险标识与队列计数（严格收于顶部圆弦内 x=144..336）
+    // 顶部风险标识与队列计数（严格收于顶部圆弦内）
     uiWidget(widget.TEXT, {
-      x: px(144),
-      y: px(36),
-      w: px(192),
-      h: px(22),
-      text_size: px(13),
+      x: px(118),
+      y: px(37),
+      w: px(244),
+      h: px(28),
+      text_size: px(19),
       color: th.approval,
       align_h: align.CENTER_H,
       align_v: align.CENTER_V,
@@ -175,44 +175,44 @@ Page({
     })
 
     uiWidget(widget.TEXT, {
-      x: px(102),
-      y: px(60),
-      w: px(276),
-      h: px(26),
-      text_size: px(17),
+      x: px(84),
+      y: px(64),
+      w: px(312),
+      h: px(32),
+      text_size: px(23),
       color: th.text,
       align_h: align.CENTER_H,
       align_v: align.CENTER_V,
-      text: truncate(item.title, 14)
+      text: truncate(item.title, 13)
     })
 
     uiWidget(widget.TEXT, {
-      x: px(84),
-      y: px(88),
-      w: px(312),
-      h: px(22),
-      text_size: px(12),
+      x: px(72),
+      y: px(97),
+      w: px(336),
+      h: px(26),
+      text_size: px(18),
       color: th.textSecondary,
       align_h: align.CENTER_H,
       align_v: align.CENTER_V,
-      text: truncate(apr.summary, 22)
+      text: truncate(apr.summary, 18)
     })
 
-    // 赤道加宽待执行命令视窗（x=48..426, w=378, radius=22）
+    // 赤道加宽待执行命令视窗（x=48..432, w=384, radius=22）
     uiWidget(widget.FILL_RECT, {
       x: px(48),
-      y: px(118),
-      w: px(378),
-      h: px(140),
+      y: px(126),
+      w: px(384),
+      h: px(132),
       radius: px(22),
       color: th.surface
     })
     uiWidget(widget.TEXT, {
       x: px(66),
-      y: px(132),
-      w: px(342),
-      h: px(112),
-      text_size: px(15),
+      y: px(138),
+      w: px(348),
+      h: px(108),
+      text_size: px(19),
       color: th.accent,
       align_h: align.LEFT,
       align_v: align.TOP,
@@ -229,7 +229,7 @@ Page({
       h: 52,
       radius: 20,
       text: '允许执行',
-      textSize: 17,
+      textSize: 21,
       kind: 'codex',
       onClick: function() {
         self._stopVibration()
@@ -255,7 +255,7 @@ Page({
       h: 52,
       radius: 20,
       text: '拒绝拦截',
-      textSize: 17,
+      textSize: 21,
       kind: 'danger',
       onClick: function() {
         self._stopVibration()
@@ -276,13 +276,13 @@ Page({
 
     if (pending.length > 1) {
       pressBtn({
-        x: 118,
-        y: 338,
-        w: 244,
-        h: 34,
-        radius: 17,
+        x: 114,
+        y: 336,
+        w: 252,
+        h: 38,
+        radius: 18,
         text: '下一条待批 (' + ((idx + 1) % pending.length + 1) + '/' + pending.length + ')',
-        textSize: 13,
+        textSize: 18,
         kind: 'neutral',
         normal_color: th.surface,
         onClick: function() {
@@ -298,13 +298,13 @@ Page({
     }
 
     pressBtn({
-      x: 166,
+      x: 162,
       y: 384,
-      w: 148,
-      h: 34,
-      radius: 17,
+      w: 156,
+      h: 40,
+      radius: 18,
       text: '稍后处理',
-      textSize: 13,
+      textSize: 19,
       kind: 'neutral',
       normal_color: th.surface,
       color: th.textSecondary,

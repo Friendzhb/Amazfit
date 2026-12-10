@@ -622,12 +622,13 @@ test('Watch Light Mode and Dark Mode theme tokens satisfy WCAG AA (>= 4.5:1) con
     );
   }
 
-  // Dark Mode: luminous accents must pass >= 4.5:1 both against #080b11 button text and against dark card surface
+  // Dark Mode: luminous accents must pass >= 4.5:1 both against #000000 AMOLED bg/button text and against dark card surface
+  assert.equal(THEMES.dark.bg, 0x000000);
   for (const key of ['accent', 'codex', 'claude', 'antigravity', 'approval'] as const) {
     const col = THEMES.dark[key];
     assert.ok(
-      contrast(col, 0x080b11) >= 4.5,
-      `Dark theme ${key} vs dark button label contrast ${contrast(col, 0x080b11).toFixed(2)} < 4.5`
+      contrast(col, 0x000000) >= 4.5,
+      `Dark theme ${key} vs pure black button label contrast ${contrast(col, 0x000000).toFixed(2)} < 4.5`
     );
     assert.ok(
       contrast(col, THEMES.dark.surface) >= 4.5,
