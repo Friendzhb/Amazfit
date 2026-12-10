@@ -1,70 +1,37 @@
-# 环间智控 · RingPilot (Amazfit T-Rex 3 × Codex / Claude / Antigravity)
+# 环间智控 · RingPilot
 
-面向 **Amazfit T-Rex 3**（480×480 圆形 AMOLED 表盘，Zepp OS 3.0+，App ID `1121556`）打造的 AI 编程项目实时中文动态腕上监控、高危命令审批与快捷指令终端，配套完整的 **公网云服务器中继 (`relay-server/`)**、**跨平台电脑端适配 (`desktop-agent/`)** 与 **Web 实时联调工作台**。
+在 Amazfit T‑Rex 3 上查看 Codex 终端、Claude Code 和 Antigravity 桌面客户端的会话进度。退出手表应用后，已开启的后台服务会把本轮结束或客户端明确上报的失败送到手表通知中心。
 
-## 免开手机热点 · 4 跳蓝牙架构
+Linux 桌面代理每 6 秒读取三个客户端当前打开的会话。手表首页按工作目录分组，点目录可看该项目打开的会话，再点会话可看任务名称、状态和更新时间。「活动记录」显示带时间的文件、命令、搜索、计划进度或 Antigravity 步骤数。手表初次接收最近五条，随后在同一会话累计保留最近十六条。「最近记录」可查看已离开打开列表的近期会话。手机 Zepp 通过 HTTP 或 HTTPS 读取中继，再通过蓝牙同步到 T‑Rex 3。
 
-```text
-Amazfit T-Rex 3 手表 (@zos/ble 180B 自动分片)
-   ⇅ 低功耗蓝牙 BLE
-手机 Zepp App 伴侣服务 (app-side/index.js · 增量长轮询 ?sinceRev=N&compact=1)
-   ⇅ 手机蜂窝 4G/5G 或日常 Wi-Fi（全程无需开启手机热点）
-云服务器中继 (relay-server/server.mjs · 单调递增 Δrev + 鉴权转发)
-   ⇅ 开发机主动出站长轮询 (< 50ms 指令/审批秒级唤醒，无需公网 IP)
-电脑端适配守护进程 (desktop-agent/agent.mjs · Codex / Claude / Antigravity + 127.0.0.1:8788 本地控制台)
-```
+在电脑端的 `desktop-agent/.env` 设置 `MONITOR_COMMENTARY=true` 并重启代理，可同步客户端实际显示的进度文字。打开有播报的会话即可阅读，也可点「进度播报」进入。每个会话保留最近三条，附发送时间。过长的单条正文以省略号结尾。点「下页」继续阅读，回到第一页可看新消息。
 
-## 仓库目录结构
+## 安装与连接
 
-| 目录 / 文件 | 用途说明 |
-| :--- | :--- |
-| `page/*.js` & `utils/*.js` | Zepp OS v3 原生圆屏手表应用（表盘总览、实时中文播报舱、高危审批、拼音指令输入、快捷战术宏、设置与统计） |
-| `app-side/index.js` | 手机 Zepp App 伴侣端后台服务（负责 180B 蓝牙报文重组与云中继 `Δrev` 增量长轮询） |
-| `relay-server/` | **云服务器部署包**（零依赖 `server.mjs`、`Dockerfile`、`docker-compose.yml`、`ringpilot-relay.service`、`.env.example`） |
-| `desktop-agent/` | **电脑端适配包**（跨平台 `agent.mjs`、`127.0.0.1:8788` 本地控制台、`cli-push.mjs` Claude/Codex Hook 工具、`start-macos-linux.sh`、`start-windows.cmd`） |
-| `src/` & `server.ts` | Web 圆屏真机模拟器与全链路云中继联调 Studio（端口 `3000`） |
-
-## 快速开始
-
-### 1. 启动本地 Web 模拟器与联调 Studio
+1. 部署 [云中继](./relay-server/README.md)。为开发机生成发布令牌，为 Zepp 生成只读令牌。
+2. 在开发机启动 [桌面代理并配置项目 Hooks](./desktop-agent/README.md)。三个客户端各自上报会话状态。
+3. 使用 Node.js 22 或更新版本运行下面的命令。首次预览时按提示登录 Zepp 开放平台。编译完成后，终端会显示 T‑Rex 3 安装二维码。 [Zepp 真机预览](https://docs.zepp.com/docs/guides/quick-start/preview/) · [Zeus CLI](https://docs.zepp.com/docs/guides/tools/cli/)
+4. 在 Zepp 的 RingPilot 设置中填写中继地址和只读令牌。个人预览包会自动使用已预置的配置。打开表上 RingPilot 确认「电脑在线」，再到「设置」开启后台提醒并确认手表系统授权。
 
 ```bash
 npm install
-npm run dev
+npm run preview:zeus -- -t "Amazfit T-Rex 3"
 ```
 
-打开 `http://localhost:3000` 即可交互体验 480×480 圆形表盘、测试三引擎中文推送与腕端审批，并在顶部导航查看/下载 **云服务器部署** 与 **电脑端适配** 完整文件。
+在手机 Zepp 的「我的 → 设置 → 关于」连续点击 Zepp 图标 7 次，开启开发者模式。然后进入 T‑Rex 3 设备页的「开发者模式 → 扫码」，扫描电脑终端的二维码。Windows 也可以运行 `preview.cmd`。 [Zepp 开发者模式](https://docs.zepp.com/docs/guides/tools/zepp-app/)
 
-### 2. 部署云服务器中继 (`relay-server/`)
+Zeus 1.10.3 支持局域网扫码。让手机和电脑连到同一个网络，在电脑端运行 `npm run preview:zeus -- -t "Amazfit T-Rex 3" --local`，终端保持运行直到手表完成安装。
 
-```bash
-cd relay-server
-cp .env.example .env
-# 编辑 .env 设置高强度 RELAY_SECRET 口令
-docker compose up -d --build
-```
+使用 `npm run build:zeus` 生成安装包。`npm run dev` 启动端口 3000 的 Web 工作台，可通过演示数据联调圆屏页面。
 
-（亦可直接运行 `PORT=8787 RELAY_SECRET="你的口令" node relay-server/server.mjs`，详见 [`relay-server/README.md`](./relay-server/README.md)。）
+## 真机验收
 
-### 3. 启动电脑端适配 (`desktop-agent/`)
+在手表 RingPilot 的「设置」开启后台提醒并允许系统授权。点「测试后台通知」后返回表盘，等待约 1–2 分钟。回到设置可以查看上次测试结果。「通知已发 · 手机已同步」表示手表系统接收了测试通知，并且后台收到了新的手机数据。「后台测试未收到回执」表示应用还未取得本次测试结果。客户端结束新的一轮任务时，可以点通知中的「查看会话」。首次同步只加载已有会话的历史。
 
-```bash
-cd desktop-agent
-cp .env.example .env
-# 编辑 .env 填入云服务器 RELAY_URL 与一致的 RELAY_SECRET
-node agent.mjs
-```
+开启提醒后，手表通过 `@zos/app-service.start` 启动持续服务。退回表盘后，服务使用系统分钟回调向手机请求最新任务。手机 Zepp 访问中继，通过蓝牙返回任务结束或失败事件，手表把事件交给通知中心。连接通畅时手机也会主动发来更新。另有两分钟一次的定时检查，在系统允许时恢复被回收的服务。手动关闭提醒会取消唤醒。中继最多保留 256 条通知，重新连接后可补送原开启时间之后、最近 24 小时内的待确认事件。[Zepp 官方架构](https://docs.zepp.com/zh-cn/docs/guides/architecture/arc/) · [官方持续服务示例](https://github.com/zepp-health/zeppos-samples/blob/main/application/3.0/3.0-feature/app-service/time_service.js)
 
-启动后可在电脑浏览器访问 `http://127.0.0.1:8788` 打开本地控制台，或通过 `cli-push.mjs` 接入 Claude Code Hooks、`Codex` 与 `Antigravity`（详见 [`desktop-agent/README.md`](./desktop-agent/README.md)）。
-
-### 4. 编译 Zepp OS 真机安装包 (`.zab`)
-
-```bash
-npm run build:zeus
-```
-
-构建产物输出至 `dist/`，支持 Amazfit T-Rex 3、T-Rex 3 Pro、Balance、Cheetah Pro、GTR 4 与 Active 2 共 6 款圆形表盘设备。
+设置页的「后台执行」记录服务启动或系统分钟回调的时间。「后台上次同步」记录后台收到中继数据的时间。「任务通知已提交」表示手表通知中心已接受一条实际任务提醒。
 
 ## 开源协议
 
-[MIT License](./LICENSE)
+[MIT](./LICENSE)

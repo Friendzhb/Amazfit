@@ -1,82 +1,66 @@
-# RingPilot Desktop Adapter（环间智控 · 电脑端适配与本地控制台）
+# RingPilot 桌面代理
 
-运行在你的 **macOS / Windows / Linux** 开发机上（零第三方依赖，Node.js 18+ 即可运行），负责：
+Linux 代理使用 Python 3，从当前用户的客户端进程打开的会话文件和运行登记中识别已打开的任务。每 6 秒读取客户端提供的会话名称、项目和最近五条进度。Codex 和 Claude Code 提供工具类别、计划完成项数和本轮状态。Antigravity 提供已记录的步骤数和会话状态。Hooks 提供后续工具事件和结束提醒。
 
-1. **三引擎实时中文动态提取与推送**：
-   - **`Codex`**：解析 `codex exec --json` JSONL 输出中的思考摘要、中文回复、命令执行与文件修改事件。
-   - **`Claude`**：解析 `claude -p --output-format stream-json --verbose` 流式输出，并支持直接挂载到 **Claude Code `.claude/settings.json` Hooks**，实现交互式会话实时播报与高危命令腕端审批门禁。
-   - **`Antigravity`**：每 800ms 自动增量追踪 `~/.gemini/antigravity/brain/*/task.md` 中正在执行（`- [/]`）和刚完成（`- [x]`）的任务节点。
-2. **本机电脑端 Web 控制台（`http://127.0.0.1:8788`）**：
-   - 默认严格仅绑定回环网卡 `127.0.0.1` 并启用内存级防跨站令牌保护。
-   - 浏览器打开 `http://127.0.0.1:8788` 即可查看云中继连接状态、三引擎活跃会话、手动推送中文说明，或一键测试手表高危审批门禁。
-3. **腕端指令与审批 `< 50ms` 长轮询唤醒**：
-   - 开发机无需公网 IP，主动长轮询连接你的 `relay-server`。手表上点击 **允许执行 / 拒绝拦截 / 发送指令** 时毫秒级唤醒本机执行。
+在 `.env` 启用 `MONITOR_COMMENTARY=true` 并重启代理后，电脑还会把每个会话最近三条可见播报经已配置的中继发给手表。来源为 Codex 的 commentary 消息、Claude Code 的助手阶段性文本和 Antigravity 对话记录中模型回复的正文字段。每条最多 320 个 UTF-16 单位，保留原语言和时间。
 
-## 一键启动
-
-### macOS / Linux
+## 启动
 
 ```bash
 cd desktop-agent
 cp .env.example .env
-# 编辑 .env 填入你的云服务器 RELAY_URL 与 RELAY_SECRET
-chmod +x start-macos-linux.sh
-./start-macos-linux.sh
+node agent.mjs
 ```
 
-### Windows (PowerShell / CMD)
+启动前在 `.env` 填写中继的 `RELAY_URL` 和 `RELAY_PUBLISH_TOKEN`。Windows 可运行 `start-windows.cmd`。默认事件目录为 `~/.ringpilot/events`。如设置 `RINGPILOT_QUEUE_DIR`，Hook 和代理从同一个 `.env` 读取路径。
 
-```bat
-cd desktop-agent
-copy .env.example .env
-REM 编辑 .env 填入你的云服务器 RELAY_URL 与 RELAY_SECRET
-start-windows.cmd
-```
+## 接入工作项目
 
-## 接入 Claude Code 实时播报与手表高危审批 Hooks
+把下面配置合并到对应客户端在**要监控的项目**中的现有配置。将命令里的脚本路径替换成实际绝对路径，将 `示例项目` 换成表上显示的别名。桌面客户端内的 Hook 命令使用当前系统可访问的 Node.js。Codex 首次加载时需在 `/hooks` 中信任新增的项目 Hooks。
 
-在你的项目或 `~/.claude/settings.json` 中加入以下 Hook 配置，即可在使用 Claude Code 终端交互时自动把工具动态推送到手表，并在遇到 `rm -rf`、`git push`、`prisma migrate` 等高危 Bash 命令时阻塞等待你在 T-Rex 3 表盘上点击 **允许执行**：
+需要覆盖该账户的所有项目时，可以分别使用 `~/.codex/hooks.json`、`~/.claude/settings.json` 和 `~/.gemini/config/hooks.json`。省略 `--project` 会使用当前项目的目录名。
+
+### Codex 终端
+
+项目中的 `.codex/hooks.json`。从启用后提交的新一轮开始同步。`Stop` 对应本轮结束，`Interrupt` 对应主动中断。 [Codex Hooks](https://developers.openai.com/codex/hooks)
 
 ```json
 {
   "hooks": {
-    "PreToolUse": [
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node /绝对路径/desktop-agent/cli-push.mjs --claude-hook"
-          }
-        ]
-      }
-    ],
-    "PostToolUse": [
-      {
-        "matcher": "Edit|Write|MultiEdit",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node /绝对路径/desktop-agent/cli-push.mjs --claude-hook"
-          }
-        ]
-      }
-    ]
+    "UserPromptSubmit": [{"hooks": [{"type": "command", "command": "node \"/path/to/desktop-agent/cli-push.mjs\" --observe codex --project \"示例项目\""}]}],
+    "PostToolUse": [{"hooks": [{"type": "command", "command": "node \"/path/to/desktop-agent/cli-push.mjs\" --observe codex --project \"示例项目\""}]}],
+    "Stop": [{"hooks": [{"type": "command", "command": "node \"/path/to/desktop-agent/cli-push.mjs\" --observe codex --project \"示例项目\""}]}],
+    "Interrupt": [{"hooks": [{"type": "command", "command": "node \"/path/to/desktop-agent/cli-push.mjs\" --observe codex --project \"示例项目\""}]}]
   }
 }
 ```
 
-## 任意脚本 / Codex / Shell 一行命令推送或请求手表审批
+### Claude Code
 
-```bash
-# 1. 推送一条中文进展到手表
-RELAY_SECRET="你的口令" node desktop-agent/cli-push.mjs \
-  --engine codex \
-  --text "已完成支付幂等锁重构，24 个单元测试全部通过"
+项目中的 `.claude/settings.local.json`。工具失败会更新进度，`StopFailure` 会发出本轮失败提醒。 [Claude Code Hooks](https://code.claude.com/docs/en/hooks)
 
-# 2. 发起手表审批门禁（手表点允许返回退出码 0，点拒绝返回退出码 2）
-RELAY_SECRET="你的口令" node desktop-agent/cli-push.mjs \
-  --engine claude \
-  --approve "npx prisma migrate deploy" \
-  --summary "执行生产数据库迁移" && npx prisma migrate deploy
+```json
+{
+  "hooks": {
+    "UserPromptSubmit": [{"hooks": [{"type": "command", "command": "node \"/path/to/desktop-agent/cli-push.mjs\" --observe claude --project \"示例项目\""}]}],
+    "PostToolUse": [{"hooks": [{"type": "command", "command": "node \"/path/to/desktop-agent/cli-push.mjs\" --observe claude --project \"示例项目\""}]}],
+    "PostToolUseFailure": [{"hooks": [{"type": "command", "command": "node \"/path/to/desktop-agent/cli-push.mjs\" --observe claude --project \"示例项目\""}]}],
+    "Stop": [{"hooks": [{"type": "command", "command": "node \"/path/to/desktop-agent/cli-push.mjs\" --observe claude --project \"示例项目\""}]}],
+    "StopFailure": [{"hooks": [{"type": "command", "command": "node \"/path/to/desktop-agent/cli-push.mjs\" --observe claude --project \"示例项目\""}]}]
+  }
+}
+```
+
+### Antigravity 桌面客户端
+
+项目中的 `.agents/hooks.json`。会话仍有后台命令或异步任务运行时，等待客户端报告完全空闲。 [Antigravity Hooks](https://antigravity.google/docs/hooks/)
+
+```json
+{
+  "ringpilot": {
+    "PreInvocation": [{"type": "command", "command": "node \"/path/to/desktop-agent/cli-push.mjs\" --observe antigravity --project \"示例项目\""}],
+    "PostToolUse": [{"matcher": ".*", "hooks": [{"type": "command", "command": "node \"/path/to/desktop-agent/cli-push.mjs\" --observe antigravity --project \"示例项目\""}]}],
+    "Stop": [{"type": "command", "command": "node \"/path/to/desktop-agent/cli-push.mjs\" --observe antigravity --project \"示例项目\""}]
+  }
+}
 ```

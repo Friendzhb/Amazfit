@@ -88,17 +88,18 @@ export function renderServerDeployView(rightPanelEl: HTMLElement): void {
         <div class="py-3">
           <div class="font-semibold text-slate-200">01. Docker Compose 一键容器化部署（推荐）</div>
           <pre class="mt-1.5 bg-[#070a10] rounded-lg p-3 font-mono text-amber-300 overflow-x-auto studio-scroll">cd relay-server && cp .env.example .env
-# 编辑 .env 设置高强度 RELAY_SECRET 口令后一键拉起：
+# 生成并填写独立的 RELAY_PUBLISH_TOKEN 和 RELAY_READ_TOKEN
 docker compose up -d --build</pre>
         </div>
         <div class="py-3">
           <div class="font-semibold text-slate-200">02. Node.js 原生启动或 Linux Systemd 守护运行</div>
-          <pre class="mt-1.5 bg-[#070a10] rounded-lg p-3 font-mono text-emerald-300 overflow-x-auto studio-scroll">PORT=8787 RELAY_SECRET="替换为你的高强度私密口令" RELAY_DATA_DIR=./data node relay-server/server.mjs</pre>
+          <pre class="mt-1.5 bg-[#070a10] rounded-lg p-3 font-mono text-emerald-300 overflow-x-auto studio-scroll">cd relay-server
+node server.mjs</pre>
         </div>
         <div class="py-3">
           <div class="font-semibold text-slate-200">03. 存活探针与增量长轮询自检</div>
-          <pre class="mt-1.5 bg-[#070a10] rounded-lg p-3 font-mono text-sky-300 overflow-x-auto studio-scroll">curl -s http://你的服务器IP:8787/api/v1/relay/health
-curl -s -H "Authorization: Bearer 你的口令" "http://你的服务器IP:8787/api/v1/relay/state?compact=1&amp;sinceRev=0"</pre>
+          <pre class="mt-1.5 bg-[#070a10] rounded-lg p-3 font-mono text-sky-300 overflow-x-auto studio-scroll">curl -s https://relay.example.com/api/v1/relay/health
+curl -s -H "Authorization: Bearer 你的只读令牌" "https://relay.example.com/api/v1/relay/state"</pre>
         </div>
       </div>
 

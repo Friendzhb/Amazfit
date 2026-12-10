@@ -15,6 +15,8 @@ export default defineConfig({
       '@zos/sensor': path.resolve(__dirname, 'src/zos/sensor.ts'),
       '@zos/display': path.resolve(__dirname, 'src/zos/display.ts'),
       '@zos/ble': path.resolve(__dirname, 'src/zos/ble.ts'),
+      '@zos/app': path.resolve(__dirname, 'src/zos/monitorSystem.ts'),
+      '@zos/app-service': path.resolve(__dirname, 'src/zos/monitorSystem.ts'),
     },
   },
   server: {

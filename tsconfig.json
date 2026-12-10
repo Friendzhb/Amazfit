@@ -25,7 +25,9 @@
       "@zos/alarm": ["./src/zos/alarm.ts"],
       "@zos/sensor": ["./src/zos/sensor.ts"],
       "@zos/display": ["./src/zos/display.ts"],
-      "@zos/ble": ["./src/zos/ble.ts"]
+      "@zos/ble": ["./src/zos/ble.ts"],
+      "@zos/app": ["./src/zos/monitorSystem.ts"],
+      "@zos/app-service": ["./src/zos/monitorSystem.ts"]
     }
   },
   "include": ["src", "server.ts"]

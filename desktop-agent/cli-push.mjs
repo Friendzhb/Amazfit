@@ -16,6 +16,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { normalizeEngine, parseClaudeHookPayload, parseDotEnvText } from './streamParser.mjs';
+import { parseMonitorHook, queueMonitorEvent } from './monitor.mjs';
 
 function loadSiblingDotEnv() {
   try {
@@ -50,6 +51,8 @@ function parseCliArgs(argv) {
     summary: '',
     sessionId: '',
     claudeHook: false,
+    observe: '',
+    project: '',
   };
   for (let i = 0; i < argv.length; i += 1) {
     const a = argv[i];
@@ -59,6 +62,8 @@ function parseCliArgs(argv) {
     else if (a === '--summary' && argv[i + 1]) out.summary = argv[++i];
     else if (a === '--session' && argv[i + 1]) out.sessionId = argv[++i];
     else if (a === '--claude-hook') out.claudeHook = true;
+    else if (a === '--observe' && argv[i + 1]) out.observe = argv[++i];
+    else if (a === '--project' && argv[i + 1]) out.project = argv[++i];
   }
   return out;
 }
@@ -104,6 +109,22 @@ async function requestWristApproval(engine, command, summary, sessionId) {
 
 async function main() {
   const args = parseCliArgs(process.argv.slice(2));
+
+  if (args.observe) {
+    let hook;
+    try {
+      hook = JSON.parse(fs.readFileSync(0, 'utf8'));
+      const event = parseMonitorHook(args.observe, hook, args.project);
+      if (event) queueMonitorEvent(event);
+    } catch {
+      process.stderr.write('[RingPilot] 本地监控事件未能入队。\n');
+    }
+    const result = args.observe === 'antigravity' && hook?.hookEventName === 'Stop'
+      ? { decision: 'stop' }
+      : {};
+    process.stdout.write(JSON.stringify(result) + '\n');
+    return;
+  }
 
   if (args.claudeHook) {
     let stdinRaw = '';

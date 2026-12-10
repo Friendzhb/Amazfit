@@ -16,6 +16,7 @@ import {
 } from '../../utils/bridge.js';
 import { engineColor, engineKind, engineLabel } from '../../utils/ui.js';
 import { pushSideEventToWatch, setSimulatedBleConnected } from './ble';
+import { relayTestClient } from './relayTestClient';
 import {
   chordBoxBounds,
   computeRadialArcAngles,
@@ -532,19 +533,14 @@ test('desktop-agent streamParser extracts Codex, Claude stream-json, Claude hook
 test('standalone relay-server enforces Bearer auth, hides session counts on unauthenticated health, and serves delta sync', async () => {
   const { createRelayServer } = await import('../../relay-server/server.mjs');
   const secret = 'unit-test-relay-secret-9981';
-  const instance = createRelayServer({ relaySecret: secret });
-
-  await new Promise<void>((resolve) => {
-    instance.server.listen(0, '127.0.0.1', () => resolve());
-  });
+  const instance = createRelayServer({ relaySecret: secret, publishToken: '', readToken: '', dataDir: '' });
+  const request = relayTestClient(instance.server);
 
   try {
-    const addr = instance.server.address();
-    assert.ok(addr && typeof addr === 'object');
-    const base = `http://127.0.0.1:${addr.port}`;
+    const base = 'http://127.0.0.1';
 
     // 1. Unauthenticated health probe succeeds without leaking session telemetry
-    const healthAnonRes = await fetch(`${base}/api/v1/relay/health`);
+    const healthAnonRes = await request(`${base}/api/v1/relay/health`);
     assert.equal(healthAnonRes.status, 200);
     const healthAnon = (await healthAnonRes.json()) as Record<string, unknown>;
     assert.equal(healthAnon.ok, true);
@@ -552,7 +548,7 @@ test('standalone relay-server enforces Bearer auth, hides session counts on unau
     assert.equal('activeSessions' in healthAnon, false);
 
     // 2. Unauthenticated state request is rejected with 401
-    const stateAnonRes = await fetch(`${base}/api/v1/relay/state`);
+    const stateAnonRes = await request(`${base}/api/v1/relay/state`);
     assert.equal(stateAnonRes.status, 401);
 
     // 3. Authenticated narration push increments rev and serves compact delta
@@ -560,11 +556,11 @@ test('standalone relay-server enforces Bearer auth, hides session counts on unau
       'Content-Type': 'application/json',
       Authorization: `Bearer ${secret}`,
     };
-    const baseStateRes = await fetch(`${base}/api/v1/relay/state?compact=1`, { headers });
+    const baseStateRes = await request(`${base}/api/v1/relay/state?compact=1`, { headers });
     assert.equal(baseStateRes.status, 200);
     const baseState = (await baseStateRes.json()) as { rev: number };
 
-    const pushRes = await fetch(`${base}/api/v1/relay/narration`, {
+    const pushRes = await request(`${base}/api/v1/relay/narration`, {
       method: 'POST',
       headers,
       body: JSON.stringify({
@@ -576,7 +572,7 @@ test('standalone relay-server enforces Bearer auth, hides session counts on unau
     });
     assert.equal(pushRes.status, 200);
 
-    const deltaRes = await fetch(
+    const deltaRes = await request(
       `${base}/api/v1/relay/state?sinceRev=${baseState.rev}&compact=1`,
       { headers }
     );

@@ -1,5 +1,5 @@
 import { localStorage } from '@zos/storage'
-import { createConnect, send, mstConnectStatus } from '@zos/ble'
+import { createConnect, send, connectStatus } from '@zos/ble'
 import {
   BLE_MTU_BYTES,
   utf8EncodeBytes,
@@ -446,7 +446,7 @@ export var bridge = {
 
   flushBleOutbox: function() {
     if (_flushingOutbox || _bleOutbox.length === 0) return 0
-    if (typeof mstConnectStatus === 'function' && !mstConnectStatus()) return 0
+    if (!connectStatus()) return 0
     _flushingOutbox = true
     var sentCount = 0
     try {
@@ -494,7 +494,7 @@ export var bridge = {
       payload: payload || {}
     }
     try {
-      var connected = typeof mstConnectStatus === 'function' ? mstConnectStatus() : true
+      var connected = connectStatus()
       if (!connected) {
         enqueueOutboxPacket(packet)
         return false

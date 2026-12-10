@@ -5,6 +5,7 @@ import {
   createBleReassembler,
   splitBleFrames,
 } from '../../utils/bleCodec.js';
+import { decodeZeppFrame, encodeZeppFrame, ZEPP_CLOSE, ZEPP_DATA, ZEPP_SHAKE } from '../../utils/zeppChannel.js';
 
 export interface BleRpcPacket {
   id?: string;
@@ -31,6 +32,9 @@ type BridgeInterceptor = (packet: BleRpcPacket) => Promise<Record<string, unknow
 let watchReceiveCallback: ((data: Uint8Array) => void) | null = null;
 let bridgeInterceptor: BridgeInterceptor | null = null;
 let simulatedBleConnected = true;
+let reportedBleConnected = true;
+let watchChannel: { appId: number; devicePort: number; sidePort: number } | null = null;
+const connectionListeners = new Set<(connected: boolean) => void>();
 const txLogListeners = new Set<BleFrameHandler>();
 const sideRxReassembler = createBleReassembler(false);
 
@@ -38,8 +42,12 @@ export function setBridgeInterceptor(fn: BridgeInterceptor | null): void {
   bridgeInterceptor = fn;
 }
 
-export function setSimulatedBleConnected(connected: boolean): void {
+export function setSimulatedBleConnected(connected: boolean, reportedStatus = connected): void {
+  reportedBleConnected = reportedStatus;
+  if (connected === simulatedBleConnected) return;
   simulatedBleConnected = connected;
+  if (!connected) watchChannel = null;
+  for (const callback of connectionListeners) callback(connected);
 }
 
 export function onBleTraffic(cb: BleFrameHandler): () => void {
@@ -61,7 +69,11 @@ export function pushSideEventToWatch(eventObj: Record<string, unknown>): BleFram
   for (const frame of frames) {
     wireBytes += frame.byteLength;
     if (watchReceiveCallback && simulatedBleConnected) {
-      watchReceiveCallback(new Uint8Array(frame));
+      const channel = watchChannel;
+      const wire = channel
+        ? encodeZeppFrame(ZEPP_DATA, channel.appId, channel.devicePort, channel.sidePort, frame)
+        : frame;
+      watchReceiveCallback(new Uint8Array(wire));
     }
   }
 
@@ -73,11 +85,23 @@ export function pushSideEventToWatch(eventObj: Record<string, unknown>): BleFram
   };
 }
 
-/**
- * Zepp OS @zos/ble compatible APIs (`createConnect`, `send`, `mstConnectStatus`)
- */
-export function mstConnectStatus(): boolean {
-  return simulatedBleConnected;
+export function connectStatus(): boolean {
+  return reportedBleConnected;
+}
+
+export function addListener(callback: (connected: boolean) => void): void {
+  connectionListeners.add(callback);
+}
+
+export function removeListener(callback?: (connected: boolean) => void): void {
+  if (callback) connectionListeners.delete(callback);
+  else connectionListeners.clear();
+}
+
+export function disConnect(): void {
+  watchReceiveCallback = null;
+  watchChannel = null;
+  sideRxReassembler.reset();
 }
 
 export function createConnect(
@@ -97,7 +121,24 @@ export function send(buf: ArrayBuffer | Uint8Array, _size?: number): boolean {
     return false;
   }
 
-  const assembled = sideRxReassembler.pushFrame(buf) as {
+  const frame = decodeZeppFrame(buf, _size);
+  if (frame) {
+    if (frame.type === ZEPP_SHAKE) {
+      const sidePort = 1001;
+      watchChannel = { appId: frame.appId, devicePort: frame.devicePort, sidePort };
+      watchReceiveCallback?.(new Uint8Array(encodeZeppFrame(ZEPP_SHAKE, frame.appId, frame.devicePort, sidePort, undefined)));
+      return true;
+    }
+    if (!watchChannel || frame.sidePort !== watchChannel.sidePort ||
+        frame.devicePort !== watchChannel.devicePort || frame.appId !== watchChannel.appId) return false;
+    if (frame.type === ZEPP_CLOSE) {
+      watchChannel = null;
+      return true;
+    }
+    if (frame.type !== ZEPP_DATA) return false;
+  }
+
+  const assembled = sideRxReassembler.pushFrame(frame ? frame.payload : buf) as {
     complete: boolean;
     text?: string;
     frames?: number;

@@ -9,6 +9,7 @@ export interface ScheduledAlarmRecord {
 }
 
 const SYS_ALARMS_KEY = 'rn_sys_alarms_sim';
+export const REPEAT_MINUTE = 1;
 const activeTimers = new Map<number, ReturnType<typeof setTimeout>>();
 let alarmSeq = 100;
 
@@ -70,16 +71,18 @@ function scheduleTimer(record: ScheduledAlarmRecord): void {
 
 export function set(opts: {
   url?: string;
-  time: number;
+  time?: number;
+  delay?: number;
   store?: boolean;
   param?: string;
 }): number {
+  if (opts.url?.startsWith('app-service/')) return 0; // The browser preview only launches pages.
   alarmSeq += 1;
   const alarmId = (Date.now() % 100000) * 10 + (alarmSeq % 10);
   const record: ScheduledAlarmRecord = {
     alarmId,
     url: opts.url || 'page/alarm',
-    timeSec: Number(opts.time) || Math.floor(Date.now() / 1000) + 60,
+    timeSec: Number(opts.time) || Math.floor(Date.now() / 1000) + (opts.delay ?? 60),
     param: opts.param || '',
   };
 
@@ -88,6 +91,10 @@ export function set(opts: {
   writeStoredAlarms(list);
   scheduleTimer(record);
   return alarmId;
+}
+
+export function getAllAlarms(): number[] {
+  return readStoredAlarms().map(record => record.alarmId);
 }
 
 export function cancel(alarmId: number): void {

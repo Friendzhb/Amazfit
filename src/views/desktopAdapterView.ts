@@ -1,6 +1,9 @@
 import desktopAgentCode from '../../desktop-agent/agent.mjs?raw';
 import cliPushCode from '../../desktop-agent/cli-push.mjs?raw';
 import streamParserCode from '../../desktop-agent/streamParser.mjs?raw';
+import monitorCode from '../../desktop-agent/monitor.mjs?raw';
+import desktopEnvCode from '../../desktop-agent/.env.example?raw';
+import desktopReadme from '../../desktop-agent/README.md?raw';
 import startShCode from '../../desktop-agent/start-macos-linux.sh?raw';
 import startCmdCode from '../../desktop-agent/start-windows.cmd?raw';
 import appSideCode from '../../app-side/index.js?raw';
@@ -36,6 +39,27 @@ const DESKTOP_FILES: DesktopArtifactFile[] = [
     path: 'desktop-agent/streamParser.mjs',
     downloadName: 'streamParser.mjs',
     code: streamParserCode,
+  },
+  {
+    key: 'monitor',
+    label: 'monitor.mjs',
+    path: 'desktop-agent/monitor.mjs',
+    downloadName: 'monitor.mjs',
+    code: monitorCode,
+  },
+  {
+    key: 'env',
+    label: '.env.example',
+    path: 'desktop-agent/.env.example',
+    downloadName: '.env.example',
+    code: desktopEnvCode,
+  },
+  {
+    key: 'setup',
+    label: 'README.md',
+    path: 'desktop-agent/README.md',
+    downloadName: 'README.md',
+    code: desktopReadme,
   },
   {
     key: 'macos',
@@ -78,9 +102,9 @@ export function renderDesktopAdapterView(rightPanelEl: HTMLElement): void {
     <div class="panel-enter bg-[#0d121b] border border-slate-800/85 rounded-xl p-5 flex flex-col gap-4">
       <div class="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 class="font-display text-xl font-bold text-slate-100">电脑端适配包与本地控制台 (desktop-agent/)</h1>
+          <h1 class="font-display text-xl font-bold text-slate-100">桌面监控代理</h1>
           <p class="text-xs text-slate-400 mt-1 leading-relaxed">
-            兼容 <strong class="text-slate-200">macOS · Windows · Linux</strong>，统一适配 <code class="text-slate-200">Codex</code> (<code class="text-slate-200">--json</code>)、<code class="text-slate-200">Claude</code> (<code class="text-slate-200">stream-json</code> 与 Hooks 审批门禁) 和 <code class="text-slate-200">Antigravity</code> (<code class="text-slate-200">task.md</code> 追踪)，并在本机回环地址提供 <code class="text-amber-300">http://127.0.0.1:8788</code> 电脑端控制台。
+            在 macOS、Windows 或 Linux 上采集 Codex 终端、Claude Code 和 Antigravity 桌面客户端的会话进度。桌面代理负责把项目 Hooks 入队的事件发布到中继。
           </p>
         </div>
         <div class="flex items-center gap-2.5 shrink-0">
@@ -103,20 +127,14 @@ export function renderDesktopAdapterView(rightPanelEl: HTMLElement): void {
 
       <div class="divide-y divide-slate-800/80 border-y border-slate-800/80 text-xs">
         <div class="py-3">
-          <div class="font-semibold text-slate-200">01. 启动电脑端守护进程与本机 127.0.0.1:8788 控制台 (macOS / Linux / Windows)</div>
+          <div class="font-semibold text-slate-200">启动桌面监控代理</div>
           <pre class="mt-1.5 bg-[#070a10] rounded-lg p-3 font-mono text-amber-300 overflow-x-auto studio-scroll">cd desktop-agent && cp .env.example .env
-# 编辑 .env 设置 RELAY_URL 与 RELAY_SECRET 后启动（Windows 直接双击或运行 start-windows.cmd）：
-./start-macos-linux.sh</pre>
+# 填写 RELAY_URL 和 RELAY_PUBLISH_TOKEN
+node agent.mjs</pre>
         </div>
         <div class="py-3">
-          <div class="font-semibold text-slate-200">02. 挂载 Claude Code Hooks：实时推表 + 高危命令手表点击放行门禁</div>
-          <pre class="mt-1.5 bg-[#070a10] rounded-lg p-3 font-mono text-orange-300 overflow-x-auto studio-scroll"># 在 ~/.claude/settings.json 的 PreToolUse (Bash) 与 PostToolUse 中配置：
-"command": "node /绝对路径/desktop-agent/cli-push.mjs --claude-hook"</pre>
-        </div>
-        <div class="py-3">
-          <div class="font-semibold text-slate-200">03. 任意终端 / Codex / Shell 脚本一行命令推表或阻塞等待手表审批</div>
-          <pre class="mt-1.5 bg-[#070a10] rounded-lg p-3 font-mono text-emerald-300 overflow-x-auto studio-scroll">RELAY_SECRET="你的口令" node desktop-agent/cli-push.mjs --engine codex --text "已完成限流器补丁，单测全部通过"
-RELAY_SECRET="你的口令" node desktop-agent/cli-push.mjs --engine claude --approve "npx prisma migrate deploy" --summary "执行生产库迁移"</pre>
+          <div class="font-semibold text-slate-200">配置三个客户端的项目 Hooks</div>
+          <p class="mt-1.5 text-slate-300">README.md 提供 Codex 终端、Claude Code 和 Antigravity 桌面客户端的配置示例。</p>
         </div>
       </div>
 

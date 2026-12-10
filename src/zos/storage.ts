@@ -57,6 +57,26 @@ export const localStorage = {
   },
 };
 
+export class LocalStorage {
+  constructor(private readonly path = '') {}
+
+  getItem<T>(key: string, defaultValue?: T): T | undefined {
+    const raw = localStorage.getItem(`${this.path}:${key}`);
+    return raw === null ? defaultValue : JSON.parse(raw) as T;
+  }
+
+  setItem(key: string, value: unknown): void {
+    localStorage.setItem(`${this.path}:${key}`, JSON.stringify(value));
+  }
+
+  removeItem(key: string): boolean {
+    const fullKey = `${this.path}:${key}`;
+    const present = localStorage.getItem(fullKey) !== null;
+    localStorage.removeItem(fullKey);
+    return present;
+  }
+}
+
 /**
  * Seeds two realistic starter notes on the very first launch so the watch screen
  * immediately demonstrates pinned badges, categories, reader pagination, and search.

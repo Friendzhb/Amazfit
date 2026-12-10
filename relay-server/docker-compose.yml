@@ -4,11 +4,14 @@ services:
     container_name: ringpilot-relay
     restart: unless-stopped
     ports:
-      - "${PORT:-8787}:8787"
+      - "127.0.0.1:${PORT:-8787}:8787"
     environment:
       PORT: "8787"
-      RELAY_SECRET: "${RELAY_SECRET}"
+      RELAY_PUBLISH_TOKEN: "${RELAY_PUBLISH_TOKEN:?Set RELAY_PUBLISH_TOKEN in .env}"
+      RELAY_READ_TOKEN: "${RELAY_READ_TOKEN:?Set RELAY_READ_TOKEN in .env}"
       ALLOWED_ORIGIN: "${ALLOWED_ORIGIN:-}"
       RELAY_DATA_DIR: "/app/data"
     volumes:
-      - ./data:/app/data
+      - ringpilot-relay-data:/app/data
+volumes:
+  ringpilot-relay-data:

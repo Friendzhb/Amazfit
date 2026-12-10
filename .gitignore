@@ -15,3 +15,6 @@ selenium-debug.log
 *.sln
 # 会话级临时文件
 .context/
+.env
+relay-server/data/
+.ringpilot/

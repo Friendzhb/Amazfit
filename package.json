@@ -8,9 +8,9 @@
     "start": "node server.ts",
     "lint": "tsc --noEmit",
     "preview": "vite preview --host 0.0.0.0 --port 3000",
-    "test": "npx --yes tsx --test src/zos/runtime.test.ts",
+    "test": "tsx --test src/zos/runtime.test.ts src/zos/monitor.test.ts",
     "build:zeus": "npx zeus build",
-    "preview:zeus": "npx zeus preview"
+    "preview:zeus": "node scripts/preview-zeus.mjs"
   },
   "devDependencies": {
     "@zeppos/zeus-cli": "^1.9.3"

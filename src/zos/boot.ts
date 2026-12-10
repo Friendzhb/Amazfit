@@ -33,7 +33,7 @@ export function installZeppGlobals(): void {
 
 const PAGE_LOADERS: Array<[string, () => Promise<unknown>]> = [
   ['page/home', () => import('../../page/home.js')],
-  ['page/session', () => import('../../page/session.js')],
+  ['page/session', () => import('./demoSession.js')],
   ['page/approval', () => import('../../page/approval.js')],
   ['page/prompt', () => import('../../page/prompt.js')],
   ['page/macros', () => import('../../page/macros.js')],
@@ -48,7 +48,7 @@ export async function bootZeppApplication(): Promise<void> {
   installZeppGlobals();
 
   if (!modulesLoaded) {
-    await import('../../app.js');
+    await import('./demoApp.js');
     for (const [route, loader] of PAGE_LOADERS) {
       setCapturingPageUrl(route);
       await loader();

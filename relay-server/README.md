@@ -1,53 +1,31 @@
-# RingPilot Cloud Relay Server（环间智控 · 云服务器中继服务端）
+# RingPilot 云中继
 
-零依赖（纯 Node.js 18+ 原生模块）公网中继服务，负责在 **手机 Zepp App 伴侣服务** 与 **电脑端 `desktop-agent`** 之间毫秒级转发 **Codex / Claude / Antigravity** 中文进展播报、腕端新建指令与高危命令审批。
+中继接收桌面代理的会话事件和心跳，并向手机 Zepp App 提供只读状态。两种令牌用途独立。部署时保留数据目录，以便服务重启后恢复会话和最近的通知事件。
 
-## 核心架构优势
+## 配置
 
-1. **免开手机热点 4 跳蓝牙链路**：`T-Rex 3 (@zos/ble 180B 分片) ⇄ 手机 Zepp App ⇄ relay-server (:8787) ⇄ desktop-agent`。开发机无需公网 IP 或内网穿透，双向仅发起安全出站连接。
-2. **单调递增版本号 (`Δrev`) 与长轮询唤醒**：
-   - 手机侧携带 `?sinceRev=N&compact=1&waitMs=8000` 拉取，无新动态时仅返回 48B `changed: false`，有新动态时毫秒级推送增量事件，节省 >85% 移动流量与手表蓝牙功耗。
-   - 电脑端 `POST /api/v1/relay/worker/sync` 携带 `waitMs: 10000`，当你在手表上点击 **允许执行**、**拒绝拦截** 或 **发送指令** 时，`< 50ms` 即刻唤醒开发机。
-3. **默认安全防线**：
-   - 强制校验 `RELAY_SECRET`（SHA-256 恒定时间比对 + IP 鉴权失败滑动窗口限流）。
-   - `/api/v1/relay/health` 存活探针在未携带令牌时绝不暴露任何会话或节点信息。
-   - 可选快照落盘（`RELAY_DATA_DIR=./data`）严格限定目录边界，仅保存脱敏播报状态。
+复制 `.env.example` 为 `.env`。执行两次 `openssl rand -hex 32`，分别设置 `RELAY_PUBLISH_TOKEN` 和 `RELAY_READ_TOKEN`。桌面代理使用前者，Zepp 设置使用后者。
 
-## 部署方式一：Docker Compose（推荐）
+### Docker Compose
 
 ```bash
-cp .env.example .env
-# 编辑 .env，为 RELAY_SECRET 填入高强度随机口令（例如 openssl rand -hex 24）
 docker compose up -d --build
 ```
 
-## 部署方式二：直接运行或 Systemd 常驻
+服务绑定宿主机的 `127.0.0.1:8787`。配置域名和 TLS 证书，把 HTTPS 请求反向代理到该端口，代理读取超时应大于 12 秒。Compose 使用命名卷保存监控状态。
 
-```bash
-# 直接启动（需 Node.js >= 18）
-PORT=8787 RELAY_SECRET="替换为你的私密口令" RELAY_DATA_DIR=./data node server.mjs
-```
+### Node.js
 
-如需注册为 Linux `systemd` 守护服务：
+在 `relay-server/` 目录下运行 `node server.mjs` 即可加载同目录 `.env`。使用已有 systemd 模板时，先创建模板中的工作目录和数据目录，将 `.env` 中的 `RELAY_DATA_DIR` 指向服务用户可写的目录。使用 HTTP 直连时，设置 `HOST=0.0.0.0`，客户端填写 `http://服务器地址:8787`。HTTP 会以明文传输令牌。
 
-```bash
-sudo mkdir -p /opt/ringpilot/relay-server/data
-sudo cp server.mjs .env.example ringpilot-relay.service /opt/ringpilot/relay-server/
-sudo cp /opt/ringpilot/relay-server/.env.example /opt/ringpilot/relay-server/.env
-# 编辑 /opt/ringpilot/relay-server/.env 设置 RELAY_SECRET
-sudo chown -R www-data:www-data /opt/ringpilot/relay-server
-sudo cp ringpilot-relay.service /etc/systemd/system/
-sudo systemctl daemon-reload && sudo systemctl enable --now ringpilot-relay
-```
+## API
 
-## API 路由速查
+| 方法 | 路径 | 令牌 |
+| --- | --- | --- |
+| GET | `/api/v1/relay/health` | 公开存活检查 |
+| GET | `/api/v1/relay/state` | `RELAY_READ_TOKEN` |
+| POST | `/api/v1/relay/worker/sync` | `RELAY_PUBLISH_TOKEN` |
 
-| 方法 | 路径 | 鉴权 | 用途 |
-| :--- | :--- | :--- | :--- |
-| `GET` | `/api/v1/relay/health` | 公开存活探针 | Docker / Zepp 连通性检测 |
-| `GET` | `/api/v1/relay/state` | `Bearer <RELAY_SECRET>` | 支持 `?sinceRev=N&compact=1&waitMs=8000` 增量长轮询 |
-| `POST` | `/api/v1/relay/narration` | `Bearer <RELAY_SECRET>` | 推送一条 Codex / Claude / Antigravity 中文播报 |
-| `POST` | `/api/v1/relay/dispatch` | `Bearer <RELAY_SECRET>` | 手表端新建或追加 AI 任务指令 |
-| `POST` | `/api/v1/relay/approval` | `Bearer <RELAY_SECRET>` | 手表端放行或拦截高危操作 |
-| `POST` | `/api/v1/relay/action` | `Bearer <RELAY_SECRET>` | 手表端暂停 / 恢复 / 单测 / 终止任务 |
-| `POST` | `/api/v1/relay/worker/sync` | `Bearer <RELAY_SECRET>` | 电脑端 `desktop-agent` 心跳同步与命令长轮询拉取 |
+状态接口支持 `streamId`、`sinceRev` 和 `waitMs`。中继重启会返回新的 `streamId` 和完整快照。工作站每 15 秒发送一次心跳，超过 45 秒未收到时，状态接口报告电脑离线。
+
+第一次接收会话清单时只建立基线。后续新发生的任务结束或明确失败会进入通知列表，已打开的客户端也能触发。中继会合并同一轮的会话记录与结束 Hook，并保留已发通知的标识以供断线重连。

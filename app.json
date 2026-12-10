@@ -2,15 +2,15 @@
   "configVersion": "v3",
   "app": {
     "appId": 1121556,
-    "appName": "环间智控",
+    "appName": "RingPilot",
     "appType": "app",
     "version": {
-      "code": 4,
-      "name": "3.0.0"
+      "code": 14,
+      "name": "3.0.10"
     },
     "icon": "icon.png",
     "vender": "RingPilot",
-    "description": "华米 T-Rex 3 免热点蓝牙云中继 Codex · Claude · Antigravity 远控终端"
+    "description": "在 T-Rex 3 查看 Codex、Claude Code 和 Antigravity 会话进度与提醒"
   },
   "runtime": {
     "apiVersion": {
@@ -21,31 +21,33 @@
   },
   "permissions": [
     "device:os.local_storage",
-    "device:os.alarm"
+    "device:os.alarm",
+    "device:os.bg_service",
+    "device:os.notification"
   ],
   "targets": {
     "trex3": {
       "module": {
         "page": {
           "pages": [
-            "page/home",
+            "page/monitor-home",
+            "page/monitor-project",
             "page/session",
-            "page/approval",
-            "page/prompt",
-            "page/macros",
-            "page/logs",
-            "page/lan-config",
-            "page/settings",
-            "page/stats",
-            "page/about"
+            "page/monitor-settings"
           ],
-          "defaultPage": "page/home"
+          "defaultPage": "page/monitor-home"
         },
         "app-side": {
           "path": "app-side/index"
         },
         "setting": {
           "path": "setting/index"
+        },
+        "app-service": {
+          "services": [
+            "app-service/monitor",
+            "app-service/monitor-wake"
+          ]
         }
       },
       "platforms": [
@@ -74,24 +76,24 @@
       "module": {
         "page": {
           "pages": [
-            "page/home",
+            "page/monitor-home",
+            "page/monitor-project",
             "page/session",
-            "page/approval",
-            "page/prompt",
-            "page/macros",
-            "page/logs",
-            "page/lan-config",
-            "page/settings",
-            "page/stats",
-            "page/about"
+            "page/monitor-settings"
           ],
-          "defaultPage": "page/home"
+          "defaultPage": "page/monitor-home"
         },
         "app-side": {
           "path": "app-side/index"
         },
         "setting": {
           "path": "setting/index"
+        },
+        "app-service": {
+          "services": [
+            "app-service/monitor",
+            "app-service/monitor-wake"
+          ]
         }
       },
       "platforms": [
@@ -120,24 +122,24 @@
       "module": {
         "page": {
           "pages": [
-            "page/home",
+            "page/monitor-home",
+            "page/monitor-project",
             "page/session",
-            "page/approval",
-            "page/prompt",
-            "page/macros",
-            "page/logs",
-            "page/lan-config",
-            "page/settings",
-            "page/stats",
-            "page/about"
+            "page/monitor-settings"
           ],
-          "defaultPage": "page/home"
+          "defaultPage": "page/monitor-home"
         },
         "app-side": {
           "path": "app-side/index"
         },
         "setting": {
           "path": "setting/index"
+        },
+        "app-service": {
+          "services": [
+            "app-service/monitor",
+            "app-service/monitor-wake"
+          ]
         }
       },
       "platforms": [
@@ -166,24 +168,24 @@
       "module": {
         "page": {
           "pages": [
-            "page/home",
+            "page/monitor-home",
+            "page/monitor-project",
             "page/session",
-            "page/approval",
-            "page/prompt",
-            "page/macros",
-            "page/logs",
-            "page/lan-config",
-            "page/settings",
-            "page/stats",
-            "page/about"
+            "page/monitor-settings"
           ],
-          "defaultPage": "page/home"
+          "defaultPage": "page/monitor-home"
         },
         "app-side": {
           "path": "app-side/index"
         },
         "setting": {
           "path": "setting/index"
+        },
+        "app-service": {
+          "services": [
+            "app-service/monitor",
+            "app-service/monitor-wake"
+          ]
         }
       },
       "platforms": [
@@ -206,24 +208,24 @@
       "module": {
         "page": {
           "pages": [
-            "page/home",
+            "page/monitor-home",
+            "page/monitor-project",
             "page/session",
-            "page/approval",
-            "page/prompt",
-            "page/macros",
-            "page/logs",
-            "page/lan-config",
-            "page/settings",
-            "page/stats",
-            "page/about"
+            "page/monitor-settings"
           ],
-          "defaultPage": "page/home"
+          "defaultPage": "page/monitor-home"
         },
         "app-side": {
           "path": "app-side/index"
         },
         "setting": {
           "path": "setting/index"
+        },
+        "app-service": {
+          "services": [
+            "app-service/monitor",
+            "app-service/monitor-wake"
+          ]
         }
       },
       "platforms": [
@@ -246,30 +248,30 @@
           "sr": "w466"
         }
       ],
-      "designWidth": 466
+      "designWidth": 480
     },
     "active2": {
       "module": {
         "page": {
           "pages": [
-            "page/home",
+            "page/monitor-home",
+            "page/monitor-project",
             "page/session",
-            "page/approval",
-            "page/prompt",
-            "page/macros",
-            "page/logs",
-            "page/lan-config",
-            "page/settings",
-            "page/stats",
-            "page/about"
+            "page/monitor-settings"
           ],
-          "defaultPage": "page/home"
+          "defaultPage": "page/monitor-home"
         },
         "app-side": {
           "path": "app-side/index"
         },
         "setting": {
           "path": "setting/index"
+        },
+        "app-service": {
+          "services": [
+            "app-service/monitor",
+            "app-service/monitor-wake"
+          ]
         }
       },
       "platforms": [
@@ -322,7 +324,7 @@
           "sr": "w466"
         }
       ],
-      "designWidth": 466
+      "designWidth": 480
     }
   },
   "i18n": {

@@ -25,6 +25,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawn, execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { startMonitorAgent } from './monitor.mjs';
 import {
   normalizeEngine,
   engineTitleName,
@@ -1022,6 +1023,12 @@ function createLanDirectServer() {
 }
 
 export function startDesktopAgent() {
+  const publishToken = (process.env.RELAY_PUBLISH_TOKEN || '').trim();
+  if (process.env.RELAY_PUBLISH_TOKEN !== undefined) {
+    if (publishToken.length < 16) throw new Error('请设置至少 16 位的 RELAY_PUBLISH_TOKEN');
+    return startMonitorAgent({ relayUrl: RELAY_URL, token: publishToken, nodeId: NODE_ID });
+  }
+
   if (RELAY_URL) {
     validateRelayBaseUrl(RELAY_URL);
     if (!SECRET) {
@@ -1064,5 +1071,8 @@ const isDirectEntry =
   Boolean(process.argv[1]) && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href;
 
 if (isDirectEntry) {
-  startDesktopAgent();
+  Promise.resolve().then(startDesktopAgent).catch((err) => {
+    console.error(`[RingPilot Desktop] 启动失败 (${err.message})`);
+    process.exitCode = 1;
+  });
 }
